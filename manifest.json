@@ -1,0 +1,8 @@
+{
+  "name": "Quick Translator",
+  "id": "REPLACE_ME_WITH_PLUGIN_ID_FROM_FIGMA",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"]
+} 

@@ -1,0 +1,35 @@
+{
+  "name": "translation-plugin",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:code": "bun run esbuild src/code.ts --bundle --outfile=dist/code.js --loader:.ts=ts --platform=browser --format=iife --global-name=figmaPluginCode --target=es2017",
+    "build:ui:js": "bun run esbuild src/ui.tsx --bundle --outdir=dist --loader:.tsx=tsx --platform=browser --jsx=automatic --format=iife",
+    "build:ui:html": "bun run scripts/inline-ui.js",
+    "build": "bun run build:code && bun run build:ui:js && bun run build:ui:html",
+    "watch": "bun run build && bun run esbuild src/code.ts src/ui.tsx --bundle --watch --outdir=dist --loader:.ts=ts --loader:.tsx=tsx --platform=browser --format=iife --global-name=figmaPluginCode --jsx=automatic --log-level=info --log-format=json --external:./node_modules/* --define:process.env.NODE_ENV=\"development\" --target=es2017"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.93.0",
+    "@types/hoist-non-react-statics": "^3.3.6",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.21.3",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.5",
+    "@types/uuid": "^10.0.0",
+    "antd": "^5.24.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uuid": "^11.1.0"
+  }
+}

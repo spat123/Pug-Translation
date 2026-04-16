@@ -1,0 +1,2 @@
+[UI] Received message: translationError undefined {error: "Node Up to 100 000 ₽: Seg 0: 'Intl' is not defined…ined\nNode 100 000 ₽: Seg 0: 'Intl' is not defined"}error: "Node Up to 100 000 ₽: Seg 0: 'Intl' is not defined\nNode 100 000 ₽: Seg 0: 'Intl' is not defined\nNode 1000 ₽: Seg 0: 'Intl' is not defined\nNode 100 000 ₽: Seg 0: 'Intl' is not defined"[[Prototype]]: Object
+VM5409:83201 [UI translationError] Received: undefined
