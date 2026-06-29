@@ -16,7 +16,7 @@ interface AntdLanguageDropdownProps {
     // Можно добавить и другие пропсы SelectProps при необходимости
 }
 
-// --- Компонент --- 
+// --- Компонент ---
 export const AntdLanguageDropdown: React.FC<AntdLanguageDropdownProps> = ({
     id,
     label, // Не используется внутри, но может быть полезен для структуры
@@ -24,7 +24,7 @@ export const AntdLanguageDropdown: React.FC<AntdLanguageDropdownProps> = ({
     value,
     onChange,
     disabled = false,
-    placeholder = "Select language",
+    placeholder = 'Select language',
     showSearch = true,
     style,
 }) => {
@@ -34,7 +34,7 @@ export const AntdLanguageDropdown: React.FC<AntdLanguageDropdownProps> = ({
         (option?.code ?? '').toLowerCase().includes(input.toLowerCase());
 
     return (
-        // Если label передается, можно его здесь рендерить, 
+        // Если label передается, можно его здесь рендерить,
         // но лучше делать это в родительском компоненте для гибкости
         <AntSelect
             id={id}
@@ -47,7 +47,13 @@ export const AntdLanguageDropdown: React.FC<AntdLanguageDropdownProps> = ({
             showSearch={showSearch}
             filterOption={filterOption}
             optionRender={(option) => (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
+                >
                     <span>{option.data.name}</span>
                     <Tag>{option.data.code.toUpperCase()}</Tag>
                 </div>
@@ -56,4 +62,4 @@ export const AntdLanguageDropdown: React.FC<AntdLanguageDropdownProps> = ({
             aria-label={label || placeholder}
         />
     );
-}; 
+};

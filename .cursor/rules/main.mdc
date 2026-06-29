@@ -7,80 +7,51 @@ alwaysApply: true
 
 ## Назначение
 
-Проект "Quick Translator" представляет собой плагин для Figma, предназначенный для быстрого и удобного перевода текстового содержимого слоев непосредственно в редакторе Figma. Плагин позволяет пользователям выбирать целевой язык, обрабатывать как одиночные, так и множественные выделенные текстовые узлы, и интегрируется с различными API для перевода.
+Плагин Figma для быстрого перевода текстовых слоёв. Поддерживает Google, Azure, MyMemory, LibreTranslate. Режимы: single, multi (`/XX/` в имени слоя), batch (несколько слоёв → один язык из UI).
 
-## Основные Возможности
+## Основные возможности
 
-*   **Интеграция с сервисами перевода**: Поддерживает работу с API Google Translate, MyMemory и LibreTranslate (`*-client.ts`).
-*   **Режимы перевода**: 
-    *   **Одиночный**: Перевод текста из одного выделенного слоя.
-    *   **Множественный**: Перевод текста из нескольких выделенных слоев.
-*   **Обработка выделения (`selection-handler.ts`)**: Анализирует текущее выделение пользователя в Figma, определяет режим (одиночный, множественный, некорректный, нет выделения) и передает информацию в UI.
-*   **Сохранение стилей (`style-restorer.ts`)**: После перевода плагин пытается восстановить исходное форматирование и стили сегментов текста (например, если часть текста была жирной).
-*   **Словарь переводов (`dictionary-storage.ts`, `DictionaryView.tsx`, `LibrarySidebar.tsx`)**: 
-    *   Позволяет пользователям создавать и управлять несколькими "библиотеками" переводов.
-    *   Внутри библиотек можно сохранять пары "ключ"-"перевод" для разных языков.
-    *   Предоставляет UI (`DictionaryView`) для просмотра, добавления, редактирования и удаления записей словаря.
-    *   Боковая панель (`LibrarySidebar`) используется для навигации между библиотеками.
-    *   Переводы могут автоматически добавляться в выбранную библиотеку словаря.
-*   **Кеширование (`cache-manager.ts`, `CacheManagerUI.tsx`)**: Кеширует результаты переводов для ускорения повторных запросов и, возможно, предоставляет UI для управления кешем.
-*   **Эвристики (`heuristics.ts`)**: Применяет различные эвристические правила для улучшения качества перевода или обработки текста.
-*   **Пользовательский интерфейс (`ui.tsx`, `components/`)**: 
-    *   Предоставляет окно для выбора целевого языка (и исходного для некоторых API).
-    *   Отображает информацию о выделенных узлах.
-    *   Показывает прогресс перевода (`ProgressButton.tsx`).
-    *   Позволяет переключаться между основным видом перевода и видом управления словарем (`DictionaryView`).
-    *   Использует уведомления (`notifications.ts`) для информирования пользователя.
-*   **Сохранение настроек**: Запоминает последний использованный язык перевода и последнюю выбранную библиотеку словаря (`figma.clientStorage`).
+* **API перевода** (`src/translation/clients/`): Google, Azure Translator, MyMemory, LibreTranslate
+* **Выделение** (`selection-handler.ts`): `single` | `multi` | `batch` | `invalid` | `none`
+* **Стили** (`style-restorer.ts`): восстановление форматирования сегментов
+* **Словарь** (`dictionary-storage.ts`, `DictionaryView.tsx`, `LibrarySidebar.tsx`): библиотеки, экспорт/импорт JSON
+* **Эвристики** (`heuristics.ts`): регистр, валюты (`exchange-rates.ts`)
+* **UI** (`ui.tsx`, `components/`): перевод, словарь, отмена, privacy notice
+* **Настройки**: `figma.clientStorage` — язык, API, Azure/Libre ключи, библиотека
 
-## Технологический Стек
+## Стек
 
-*   **Язык**: TypeScript
-*   **Frontend (UI)**: React (v18+), ReactDOM
-*   **UI Библиотека**: Ant Design (`antd` v5+, `@ant-design/icons`)
-*   **Стилизация**: Emotion (`@emotion/react`, `@emotion/styled`), Styled Components (используются типы, возможно, сама библиотека тоже)
-*   **Среда выполнения**: Figma Plugins API
-*   **Сборка**: esbuild
-*   **Менеджер пакетов**: Bun (судя по `bun.lock` и скриптам в `package.json`)
+TypeScript, React 18, Ant Design 5, Emotion, esbuild, Bun, Vitest, ESLint, Prettier
 
-## Структура Проекта
+## Структура `src/`
 
-*   **`src/`**: Основной исходный код.
-    *   `code.ts`: Логика плагина (backend), взаимодействующая с Figma API, управление состоянием, обработка сообщений от UI.
-    *   `ui.tsx`: Логика и рендеринг пользовательского интерфейса (frontend) с использованием React и Ant Design. Содержит два основных вида: 'translate' и 'dictionary'.
-    *   `components/`: Переиспользуемые React-компоненты UI.
-        *   `DictionaryView.tsx`: Компонент для отображения и управления словарем.
-        *   `LibrarySidebar.tsx`: Боковая панель для навигации по библиотекам словаря.
-        *   `ProgressButton.tsx`: Кнопка с индикатором прогресса.
-        *   `LanguageDropdown.tsx`: Выпадающий список языков.
-        *   `CacheManagerUI.tsx`: Компонент для управления кешем.
-    *   `utils/`: Вспомогательные модули.
-        *   `notifications.ts`: Функции для показа уведомлений.
-    *   `*.ts` (в корне `src/`): Модули, реализующие ключевые функции: 
-        *   `translation-manager.ts`: Управление процессом перевода, выбор API.
-        *   `dictionary-storage.ts`: Логика хранения и управления словарем.
-        *   `cache-manager.ts`: Управление кешированием.
-        *   `style-restorer.ts`: Восстановление стилей текста.
-        *   `selection-handler.ts`: Анализ выделенных слоев.
-        *   `heuristics.ts`: Применение эвристик.
-        *   `*-client.ts`: Клиенты для API переводов (Google, MyMemory, LibreTranslate).
-        *   `figma-helpers.ts`: Вспомогательные функции для работы с Figma API.
-*   **`dist/`**: Скомпилированные файлы плагина (`code.js`, `ui.js`, `ui.html`).
-*   **`scripts/`**: Скрипты сборки.
-    *   `inline-ui.js`: Скрипт для встраивания `ui.js` в `ui.html`.
-*   **`*.md`**: Файлы документации и заметок.
-*   **`manifest.json`**: Манифест плагина Figma (имя: `Quick Translator`, точки входа: `dist/code.js`, `dist/ui.html`).
-*   **`package.json`**: Определение зависимостей (`react`, `antd`, `emotion`, `@figma/plugin-typings` и др.) и скриптов сборки (`build`, `watch`).
-*   **`tsconfig.json`**: Конфигурация TypeScript.
-*   **`bun.lock`**: Файл блокировки зависимостей Bun.
+```
+src/
+├── code.ts, ui.tsx
+├── config/          # languages, ui-sizes, credentials (azure, libre)
+├── translation/     # manager, api, segments, clients/
+├── handlers/        # message-router, translation, dictionary, settings
+├── components/
+├── utils/
+├── dictionary-storage.ts
+├── selection-handler.ts
+├── heuristics.ts
+├── figma-helpers.ts
+└── messages.ts
+```
 
-## Сборка и Запуск
+## Сборка и разработка
 
-*   **Сборка**: Выполняется с помощью Bun и esbuild (`bun run build`). Происходит компиляция TypeScript/TSX в JavaScript, сборка бандлов для `code.js` и `ui.js`, и встраивание `ui.js` в `ui.html` с помощью скрипта `scripts/inline-ui.js`.
-*   **Разработка**: Команда `bun run watch` запускает сборку и пересобирает плагин при изменениях в исходных файлах.
-*   **Запуск в Figma**: Плагин загружается в Figma через `manifest.json`, используя скомпилированные файлы из папки `dist/`.
+```bash
+bun run build      # dist/code.js, dist/ui.html
+bun run watch      # watch + auto inline ui.html
+bun run test       # Vitest
+bun run typecheck  # tsc --noEmit
+bun run lint       # ESLint
+```
 
+**Plugin ID:** скопировать `plugin-id.local.example` → `plugin-id.local` с ID из Figma Development.
 
+## Проверка в Figma
 
-
-
+Reload plugin после `bun run build`.

@@ -6,21 +6,21 @@
  * @returns Массив найденных текстовых узлов.
  */
 export function findAllTextNodes(nodes: readonly SceneNode[]): TextNode[] {
-  const textNodes: TextNode[] = [];
+    const textNodes: TextNode[] = [];
 
-  function traverse(node: SceneNode) {
-    if (node.type === 'TEXT') {
-      textNodes.push(node);
-    } else if ('children' in node) {
-      // Проверяем наличие свойства children и что это массив
-      if (Array.isArray(node.children)) {
-        node.children.forEach(traverse);
-      }
+    function traverse(node: SceneNode) {
+        if (node.type === 'TEXT') {
+            textNodes.push(node);
+        } else if ('children' in node) {
+            // Проверяем наличие свойства children и что это массив
+            if (Array.isArray(node.children)) {
+                node.children.forEach(traverse);
+            }
+        }
     }
-  }
 
-  nodes.forEach(traverse);
-  return textNodes;
+    nodes.forEach(traverse);
+    return textNodes;
 }
 
 /**
@@ -30,16 +30,17 @@ export function findAllTextNodes(nodes: readonly SceneNode[]): TextNode[] {
  */
 export function collectUniqueFontsFromNodes(textNodes: TextNode[]): FontName[] {
     const allFonts = new Map<string, FontName>();
-    textNodes.forEach(node => {
+    textNodes.forEach((node) => {
         if (typeof node.fontName === 'symbol') {
             const segments = node.getStyledTextSegments(['fontName']);
-            segments.forEach(segment => {
+            segments.forEach((segment) => {
                 const fontKey = `${segment.fontName.family}-${segment.fontName.style}`;
                 if (!allFonts.has(fontKey)) {
                     allFonts.set(fontKey, segment.fontName);
                 }
             });
-        } else if (node.fontName) { // Check if fontName exists
+        } else if (node.fontName) {
+            // Check if fontName exists
             const fontKey = `${node.fontName.family}-${node.fontName.style}`;
             if (!allFonts.has(fontKey)) {
                 allFonts.set(fontKey, node.fontName);
@@ -47,15 +48,30 @@ export function collectUniqueFontsFromNodes(textNodes: TextNode[]): FontName[] {
         }
     });
     return Array.from(allFonts.values());
-} 
+}
 
 /**
  * Возвращает Set доступных шрифтов в формате "family__style" и карту family -> стили.
+ */
+let cachedFontsIndex: {
+    availableKeySet: Set<string>;
+    familyToStyles: Map<string, Set<string>>;
+} | null = null;
+let cachedFontsAt = 0;
+const FONTS_CACHE_TTL_MS = 60_000;
+
+/**
+ * Returns available fonts index, cached for 60s to avoid repeated listAvailableFontsAsync calls.
  */
 export async function getAvailableFontsIndex(): Promise<{
     availableKeySet: Set<string>;
     familyToStyles: Map<string, Set<string>>;
 }> {
+    const now = Date.now();
+    if (cachedFontsIndex && now - cachedFontsAt < FONTS_CACHE_TTL_MS) {
+        return cachedFontsIndex;
+    }
+
     const available = await figma.listAvailableFontsAsync();
     const availableKeySet = new Set<string>();
     const familyToStyles = new Map<string, Set<string>>();
@@ -66,7 +82,9 @@ export async function getAvailableFontsIndex(): Promise<{
         set.add(f.fontName.style);
         familyToStyles.set(f.fontName.family, set);
     }
-    return { availableKeySet, familyToStyles };
+    cachedFontsIndex = { availableKeySet, familyToStyles };
+    cachedFontsAt = Date.now();
+    return cachedFontsIndex;
 }
 
 /**
@@ -148,7 +166,7 @@ export async function preloadFonts(fonts: FontName[]): Promise<PreloadFontsResul
     }
     const uniqueToLoad = Array.from(loadUnique.values());
 
-    const results = await Promise.allSettled(uniqueToLoad.map(f => figma.loadFontAsync(f)));
+    const results = await Promise.allSettled(uniqueToLoad.map((f) => figma.loadFontAsync(f)));
     const loaded: FontName[] = [];
     const trulyFailedKeys = new Set<string>();
     results.forEach((r, i) => {
@@ -174,9 +192,9 @@ export async function preloadFonts(fonts: FontName[]): Promise<PreloadFontsResul
     }
 
     console.log('Fonts preload summary:', {
-        loaded: loaded.map(f => `${f.family} ${f.style}`),
-        failed: failed.map(f => `${f.family} ${f.style}`),
-        replaced: Object.entries(fallbackMap).map(([k, v]) => `${k} -> ${v.family} ${v.style}`)
+        loaded: loaded.map((f) => `${f.family} ${f.style}`),
+        failed: failed.map((f) => `${f.family} ${f.style}`),
+        replaced: Object.entries(fallbackMap).map(([k, v]) => `${k} -> ${v.family} ${v.style}`),
     });
 
     return { loaded, failed, fallbackMap };

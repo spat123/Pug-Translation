@@ -4,5 +4,25 @@
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/ui.html",
-  "editorType": ["figma"]
-} 
+  "editorType": [
+    "figma"
+  ],
+  "relaunchButtons": [
+    {
+      "command": "translate",
+      "name": "Translate selection"
+    }
+  ],
+  "networkAccess": {
+    "allowedDomains": [
+      "https://translate.googleapis.com",
+      "https://api.mymemory.translated.net",
+      "https://api.cognitive.microsofttranslator.com",
+      "https://api.exchangerate.host",
+      "https://libretranslate.de",
+      "https://libretranslate.com",
+      "https://translate.argosopentech.com"
+    ],
+    "reasoning": "Plugin translates text via Google, Azure, MyMemory, and LibreTranslate APIs, and fetches exchange rates for currency conversion."
+  }
+}

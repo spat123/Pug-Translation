@@ -8,7 +8,7 @@ export interface SelectedNodeInfo {
     langCode?: string; // Код языка из имени узла, если есть
 }
 
-export type SelectionMode = 'single' | 'multi' | 'invalid' | 'none';
+export type SelectionMode = 'single' | 'multi' | 'batch' | 'invalid' | 'none';
 
 export interface SelectionState {
     mode: SelectionMode;
@@ -31,7 +31,32 @@ export interface UIStatePayload extends SelectionState {
  */
 function extractLangCode(name: string): string | null {
     const langMatch = name.match(/\/([a-zA-Z]{2}(?:-[a-zA-Z]{2})?)\/$/);
-    return langMatch ? langMatch[1].toLowerCase() : null; // Приводим к нижнему регистру для единообразия
+    return langMatch ? langMatch[1].toLowerCase() : null;
+}
+
+const NON_TRANSLATABLE_TYPES = new Set([
+    'RECTANGLE',
+    'ELLIPSE',
+    'LINE',
+    'POLYGON',
+    'STAR',
+    'VECTOR',
+    'BOOLEAN_OPERATION',
+]);
+
+function isTranslatableRoot(node: SceneNode): boolean {
+    if (node.type === 'TEXT') return true;
+    if (NON_TRANSLATABLE_TYPES.has(node.type)) return false;
+    return 'children' in node;
+}
+
+function toNodeInfo(node: SceneNode): SelectedNodeInfo {
+    const langCode = extractLangCode(node.name);
+    return {
+        id: node.id,
+        name: node.name,
+        langCode: langCode !== null ? langCode : undefined,
+    };
 }
 
 /**
@@ -46,49 +71,49 @@ export function analyzeSelection(selection: readonly SceneNode[]): SelectionStat
 
     if (selection.length === 1) {
         const node = selection[0];
-        const langCode = extractLangCode(node.name);
-        const state: SelectionState = {
-            mode: 'single',
-            nodes: [{ id: node.id, name: node.name, langCode: langCode !== null ? langCode : undefined }],
-        };
+        if (!isTranslatableRoot(node)) {
+            return {
+                mode: 'invalid',
+                nodes: [],
+                reason: 'Selected layer cannot contain text.',
+            };
+        }
+        const state: SelectionState = { mode: 'single', nodes: [toNodeInfo(node)] };
         console.log('[analyzeSelection] Result:', state.mode);
         return state;
     }
 
-    // Случай множественного выделения
-    const multiNodes: SelectedNodeInfo[] = [];
-    let hasLangCodeCount = 0;
+    // Множественное выделение
+    const translatableNodes: SelectedNodeInfo[] = [];
+    let nodesWithLangCode = 0;
 
     for (const node of selection) {
-        // Мульти-перевод пока работает только для узлов верхнего уровня,
-        // которые могут иметь осмысленное имя с кодом языка (фреймы, группы, секции и т.д.)
-        // Исключаем простые фигуры или текстовые узлы из множественного выбора для перевода
-        if (node.type === 'RECTANGLE' || node.type === 'ELLIPSE' || node.type === 'LINE' || node.type === 'POLYGON' || node.type === 'STAR' || node.type === 'VECTOR' || node.type === 'TEXT') {
-            continue;
-        }
+        if (!isTranslatableRoot(node)) continue;
+        const info = toNodeInfo(node);
+        translatableNodes.push(info);
+        if (info.langCode) nodesWithLangCode++;
+    }
 
-        const langCode = extractLangCode(node.name);
-        multiNodes.push({ id: node.id, name: node.name, langCode: langCode !== null ? langCode : undefined });
-        if (langCode) {
-            hasLangCodeCount++;
+    if (translatableNodes.length < 2) {
+        if (translatableNodes.length === 1) {
+            return { mode: 'single', nodes: translatableNodes };
         }
+        return {
+            mode: 'invalid',
+            nodes: [],
+            reason: 'Selection does not contain translatable layers (text or frames with text).',
+        };
     }
-    
-    let finalState: SelectionState;
-    if (multiNodes.length < 2) {
-         if (multiNodes.length === 1) { 
-            finalState = { mode: 'single', nodes: multiNodes };
-         } else {
-            finalState = { mode: 'invalid', nodes: [], reason: 'Selection does not contain valid nodes for multi-translation.' };
-         }
-    } else if (hasLangCodeCount === multiNodes.length) {
-        finalState = { mode: 'multi', nodes: multiNodes };
-    } else {
-        finalState = { mode: 'invalid', nodes: [], reason: 'Not all selected nodes have a language code like /XX/ in their name.' };
+
+    // Все слои с /XX/ в имени → multi (язык из имени каждого слоя)
+    if (nodesWithLangCode === translatableNodes.length) {
+        console.log('[analyzeSelection] Result: multi');
+        return { mode: 'multi', nodes: translatableNodes };
     }
-    
-    console.log('[analyzeSelection] Result:', finalState.mode);
-    return finalState;
+
+    // Иначе → batch (один целевой язык из UI)
+    console.log('[analyzeSelection] Result: batch');
+    return { mode: 'batch', nodes: translatableNodes };
 }
 
 /**
@@ -100,12 +125,12 @@ export function analyzeSelection(selection: readonly SceneNode[]): SelectionStat
 export function sendUIState(state: SelectionState, targetLang: string, apiChoice: string): void {
     const messagePayload: UIStatePayload = Object.assign({}, state, {
         targetLang: targetLang,
-        apiChoice: apiChoice
+        apiChoice: apiChoice,
     });
 
     console.log('[sendUIState] Sending state:', messagePayload.mode, messagePayload);
-    figma.ui.postMessage({ 
-        type: 'updateState', 
-        payload: messagePayload
+    figma.ui.postMessage({
+        type: 'updateState',
+        payload: messagePayload,
     });
-} 
+}

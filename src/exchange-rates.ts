@@ -60,5 +60,3 @@ export async function refreshRates(): Promise<Record<string, number>> {
     invalidateRatesCache();
     return await getUsdBaseRates();
 }
-
-

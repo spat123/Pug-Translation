@@ -1,5 +1,5 @@
 /** Размер окна основного переводчика */
-export const TRANSLATOR_UI_SIZE = { width: 340, height: 340 } as const;
+export const TRANSLATOR_UI_SIZE = { width: 340, height: 480 } as const;
 
 /** Средний размер UI словаря */
 export const DICTIONARY_UI_MEDIUM = { width: 800, height: 600 } as const;

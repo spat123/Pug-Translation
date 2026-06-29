@@ -26,4 +26,4 @@ export function showErrorNotification(message: string): void {
     });
 }
 
-// Можно добавить другие типы уведомлений (info, warning) при необходимости 
+// Можно добавить другие типы уведомлений (info, warning) при необходимости

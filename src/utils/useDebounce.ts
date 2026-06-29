@@ -26,4 +26,4 @@ export function useDebounce<T>(value: T, delay: number): T {
     }, [value, delay]); // Перезапускаем эффект только если value или delay изменились
 
     return debouncedValue;
-} 
+}

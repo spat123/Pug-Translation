@@ -8,14 +8,14 @@ interface ProgressButtonProps extends AntButtonProps {
     progress?: number; // Прогресс от 0 до 100
 }
 
-// --- Стилизуем сам AntButton --- 
+// --- Стилизуем сам AntButton ---
 // <<< Передаем только те пропсы, которые реально используются в стилях >>>
 const StyledAntButton = styled(AntButton, {
     // <<< Используем shouldForwardProp для фильтрации >>>
-    shouldForwardProp: (prop) => prop !== '$isLoadingForStyle' && prop !== '$progress'
-  })<{ $isLoadingForStyle?: boolean, $progress?: number }>`
+    shouldForwardProp: (prop) => prop !== '$isLoadingForStyle' && prop !== '$progress',
+})<{ $isLoadingForStyle?: boolean; $progress?: number }>`
     position: relative; // Для позиционирования псевдоэлемента
-    overflow: hidden;   // Обрезаем псевдоэлемент по границам кнопки
+    overflow: hidden; // Обрезаем псевдоэлемент по границам кнопки
 
     // Стили для псевдоэлемента прогресса
     &::before {
@@ -24,10 +24,10 @@ const StyledAntButton = styled(AntButton, {
         top: 0;
         left: 0;
         bottom: 0;
-        width: ${props => (props.$isLoadingForStyle && props.$progress !== undefined ? props.$progress : 0)}%; // Используем transient props
+        width: ${(props) => (props.$isLoadingForStyle && props.$progress !== undefined ? props.$progress : 0)}%; // Используем transient props
         background-color: #0958d9; // Темно-синий для фона прогресса
         transition: width 0.2s ease-out;
-        opacity: ${props => (props.$isLoadingForStyle ? 0.4 : 0)}; // Используем transient props
+        opacity: ${(props) => (props.$isLoadingForStyle ? 0.4 : 0)}; // Используем transient props
         z-index: 1; // Под текстом и иконкой
     }
 
@@ -39,12 +39,12 @@ const StyledAntButton = styled(AntButton, {
     }
 `;
 
-// --- Компонент ProgressButton --- 
+// --- Компонент ProgressButton ---
 export const ProgressButton: React.FC<ProgressButtonProps> = ({
-    loading, 
+    loading,
     progress,
     children,
-    ...rest 
+    ...rest
 }) => {
     // Преобразуем loading в boolean для transient prop
     const isLoadingForStyleProp = !!loading;
@@ -53,11 +53,11 @@ export const ProgressButton: React.FC<ProgressButtonProps> = ({
         <StyledAntButton
             loading={loading} // Оригинальный проп для Ant Button
             // Передаем transient props в styled-component
-            $isLoadingForStyle={isLoadingForStyleProp} 
-            $progress={progress}         
+            $isLoadingForStyle={isLoadingForStyleProp}
+            $progress={progress}
             {...rest}
         >
             {children}
         </StyledAntButton>
     );
-}; 
+};

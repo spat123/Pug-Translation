@@ -511,7 +511,7 @@
             }
             return element;
           };
-          function createElement229(type5, config, children) {
+          function createElement231(type5, config, children) {
             var propName;
             var props = {};
             var key = null;
@@ -972,7 +972,7 @@
             }
             return lazyType;
           }
-          function forwardRef129(render2) {
+          function forwardRef131(render2) {
             {
               if (render2 != null && render2.$$typeof === REACT_MEMO_TYPE) {
                 error("forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).");
@@ -1610,7 +1610,7 @@
                 error("React.createElement: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: %s.%s", typeString, info);
               }
             }
-            var element = createElement229.apply(this, arguments);
+            var element = createElement231.apply(this, arguments);
             if (element == null) {
               return element;
             }
@@ -1870,7 +1870,7 @@
           exports.createElement = createElement$1;
           exports.createFactory = createFactory;
           exports.createRef = createRef3;
-          exports.forwardRef = forwardRef129;
+          exports.forwardRef = forwardRef131;
           exports.isValidElement = isValidElement26;
           exports.lazy = lazy;
           exports.memo = memo12;
@@ -2384,9 +2384,9 @@
           if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
             __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
           }
-          var React400 = require_react();
+          var React402 = require_react();
           var Scheduler = require_scheduler();
-          var ReactSharedInternals = React400.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+          var ReactSharedInternals = React402.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
           var suppressWarning = false;
           function setSuppressWarning(newSuppressWarning) {
             {
@@ -3991,7 +3991,7 @@
             {
               if (props.value == null) {
                 if (typeof props.children === "object" && props.children !== null) {
-                  React400.Children.forEach(props.children, function(child) {
+                  React402.Children.forEach(props.children, function(child) {
                     if (child == null) {
                       return;
                     }
@@ -9385,7 +9385,7 @@
               }
             }
           }
-          function createElement229(type5, props, rootContainerElement, parentNamespace) {
+          function createElement231(type5, props, rootContainerElement, parentNamespace) {
             var isCustomComponentTag;
             var ownerDocument = getOwnerDocumentFromRootContainer(rootContainerElement);
             var domElement;
@@ -10240,7 +10240,7 @@
               }
               parentNamespace = hostContextDev.namespace;
             }
-            var domElement = createElement229(type5, props, rootContainerInstance, parentNamespace);
+            var domElement = createElement231(type5, props, rootContainerInstance, parentNamespace);
             precacheFiberNode(internalInstanceHandle, domElement);
             updateFiberProps(domElement, props);
             return domElement;
@@ -23524,9 +23524,9 @@
     }
   });
 
-  // node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js
+  // node_modules/react-is/cjs/react-is.development.js
   var require_react_is_development = __commonJS({
-    "node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js"(exports) {
+    "node_modules/react-is/cjs/react-is.development.js"(exports) {
       "use strict";
       if (true) {
         (function() {
@@ -23679,9 +23679,9 @@
     }
   });
 
-  // node_modules/hoist-non-react-statics/node_modules/react-is/index.js
+  // node_modules/react-is/index.js
   var require_react_is = __commonJS({
-    "node_modules/hoist-non-react-statics/node_modules/react-is/index.js"(exports, module2) {
+    "node_modules/react-is/index.js"(exports, module2) {
       "use strict";
       if (false) {
         module2.exports = null;
@@ -24174,7 +24174,7 @@
       if (true) {
         (function() {
           "use strict";
-          var React400 = require_react();
+          var React402 = require_react();
           var REACT_ELEMENT_TYPE = Symbol.for("react.element");
           var REACT_PORTAL_TYPE = Symbol.for("react.portal");
           var REACT_FRAGMENT_TYPE2 = Symbol.for("react.fragment");
@@ -24200,7 +24200,7 @@
             }
             return null;
           }
-          var ReactSharedInternals = React400.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+          var ReactSharedInternals = React402.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
           function error(format2) {
             {
               {
@@ -25174,7 +25174,7 @@
     return StyleSheet2;
   }();
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Enum.js
+  // node_modules/stylis/src/Enum.js
   var MS = "-ms-";
   var MOZ = "-moz-";
   var WEBKIT = "-webkit-";
@@ -25185,7 +25185,7 @@
   var KEYFRAMES = "@keyframes";
   var LAYER = "@layer";
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Utility.js
+  // node_modules/stylis/src/Utility.js
   var abs = Math.abs;
   var from = String.fromCharCode;
   var assign = Object.assign;
@@ -25223,7 +25223,7 @@
     return array4.map(callback).join("");
   }
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Tokenizer.js
+  // node_modules/stylis/src/Tokenizer.js
   var line = 1;
   var column = 1;
   var length = 0;
@@ -25349,7 +25349,7 @@
     return slice(index2, position);
   }
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Parser.js
+  // node_modules/stylis/src/Parser.js
   function compile(value) {
     return dealloc(parse("", null, null, null, [""], value = alloc(value), 0, [0], value));
   }
@@ -25481,7 +25481,7 @@
     return node(value, root, parent2, DECLARATION, substr(value, 0, length3), substr(value, length3 + 1, -1), length3);
   }
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Serializer.js
+  // node_modules/stylis/src/Serializer.js
   function serialize(children, callback) {
     var output = "";
     var length3 = sizeof(children);
@@ -25506,7 +25506,7 @@
     return strlen(children = serialize(element.children, callback)) ? element.return = element.value + "{" + children + "}" : "";
   }
 
-  // node_modules/@emotion/cache/node_modules/stylis/src/Middleware.js
+  // node_modules/stylis/src/Middleware.js
   function middleware(collection) {
     var length3 = sizeof(collection);
     return function(element, index2, children, callback) {
@@ -25909,7 +25909,7 @@
     return ((h ^ h >>> 15) >>> 0).toString(36);
   }
 
-  // node_modules/@emotion/serialize/node_modules/@emotion/unitless/dist/emotion-unitless.esm.js
+  // node_modules/@emotion/unitless/dist/emotion-unitless.esm.js
   var unitlessKeys = {
     animationIterationCount: 1,
     aspectRatio: 1,
@@ -29998,7 +29998,7 @@
   });
   var seed_default = seedToken;
 
-  // node_modules/antd/node_modules/@ant-design/fast-color/es/FastColor.js
+  // node_modules/@ant-design/fast-color/es/FastColor.js
   var round = Math.round;
   function splitColorStr(str, parseNum) {
     const match3 = str.replace(/^[^(]*\((.*)/, "$1").replace(/\).*/, "").match(/\d*\.?\d+%?/g) || [];
@@ -36892,478 +36892,6 @@
   // node_modules/@rc-component/color-picker/es/ColorPicker.js
   var import_react42 = __toESM(require_react());
 
-  // node_modules/@rc-component/color-picker/node_modules/@ant-design/fast-color/es/FastColor.js
-  var round2 = Math.round;
-  function splitColorStr2(str, parseNum) {
-    const match3 = str.replace(/^[^(]*\((.*)/, "$1").replace(/\).*/, "").match(/\d*\.?\d+%?/g) || [];
-    const numList = match3.map((item) => parseFloat(item));
-    for (let i = 0; i < 3; i += 1) {
-      numList[i] = parseNum(numList[i] || 0, match3[i] || "", i);
-    }
-    if (match3[3]) {
-      numList[3] = match3[3].includes("%") ? numList[3] / 100 : numList[3];
-    } else {
-      numList[3] = 1;
-    }
-    return numList;
-  }
-  var parseHSVorHSL2 = (num, _, index2) => index2 === 0 ? num : num / 100;
-  function limitRange2(value, max) {
-    const mergedMax = max || 255;
-    if (value > mergedMax) {
-      return mergedMax;
-    }
-    if (value < 0) {
-      return 0;
-    }
-    return value;
-  }
-  var FastColor2 = class _FastColor {
-    constructor(input) {
-      _defineProperty(this, "isValid", true);
-      _defineProperty(this, "r", 0);
-      _defineProperty(this, "g", 0);
-      _defineProperty(this, "b", 0);
-      _defineProperty(this, "a", 1);
-      _defineProperty(this, "_h", void 0);
-      _defineProperty(this, "_s", void 0);
-      _defineProperty(this, "_l", void 0);
-      _defineProperty(this, "_v", void 0);
-      _defineProperty(this, "_max", void 0);
-      _defineProperty(this, "_min", void 0);
-      _defineProperty(this, "_brightness", void 0);
-      function matchFormat(str) {
-        return str[0] in input && str[1] in input && str[2] in input;
-      }
-      if (!input) {
-      } else if (typeof input === "string") {
-        let matchPrefix = function(prefix2) {
-          return trimStr.startsWith(prefix2);
-        };
-        const trimStr = input.trim();
-        if (/^#?[A-F\d]{3,8}$/i.test(trimStr)) {
-          this.fromHexString(trimStr);
-        } else if (matchPrefix("rgb")) {
-          this.fromRgbString(trimStr);
-        } else if (matchPrefix("hsl")) {
-          this.fromHslString(trimStr);
-        } else if (matchPrefix("hsv") || matchPrefix("hsb")) {
-          this.fromHsvString(trimStr);
-        }
-      } else if (input instanceof _FastColor) {
-        this.r = input.r;
-        this.g = input.g;
-        this.b = input.b;
-        this.a = input.a;
-        this._h = input._h;
-        this._s = input._s;
-        this._l = input._l;
-        this._v = input._v;
-      } else if (matchFormat("rgb")) {
-        this.r = limitRange2(input.r);
-        this.g = limitRange2(input.g);
-        this.b = limitRange2(input.b);
-        this.a = typeof input.a === "number" ? limitRange2(input.a, 1) : 1;
-      } else if (matchFormat("hsl")) {
-        this.fromHsl(input);
-      } else if (matchFormat("hsv")) {
-        this.fromHsv(input);
-      } else {
-        throw new Error("@ant-design/fast-color: unsupported input " + JSON.stringify(input));
-      }
-    }
-    // ======================= Setter =======================
-    setR(value) {
-      return this._sc("r", value);
-    }
-    setG(value) {
-      return this._sc("g", value);
-    }
-    setB(value) {
-      return this._sc("b", value);
-    }
-    setA(value) {
-      return this._sc("a", value, 1);
-    }
-    setHue(value) {
-      const hsv = this.toHsv();
-      hsv.h = value;
-      return this._c(hsv);
-    }
-    // ======================= Getter =======================
-    /**
-     * Returns the perceived luminance of a color, from 0-1.
-     * @see http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef
-     */
-    getLuminance() {
-      function adjustGamma(raw) {
-        const val = raw / 255;
-        return val <= 0.03928 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
-      }
-      const R = adjustGamma(this.r);
-      const G = adjustGamma(this.g);
-      const B = adjustGamma(this.b);
-      return 0.2126 * R + 0.7152 * G + 0.0722 * B;
-    }
-    getHue() {
-      if (typeof this._h === "undefined") {
-        const delta = this.getMax() - this.getMin();
-        if (delta === 0) {
-          this._h = 0;
-        } else {
-          this._h = round2(60 * (this.r === this.getMax() ? (this.g - this.b) / delta + (this.g < this.b ? 6 : 0) : this.g === this.getMax() ? (this.b - this.r) / delta + 2 : (this.r - this.g) / delta + 4));
-        }
-      }
-      return this._h;
-    }
-    getSaturation() {
-      if (typeof this._s === "undefined") {
-        const delta = this.getMax() - this.getMin();
-        if (delta === 0) {
-          this._s = 0;
-        } else {
-          this._s = delta / this.getMax();
-        }
-      }
-      return this._s;
-    }
-    getLightness() {
-      if (typeof this._l === "undefined") {
-        this._l = (this.getMax() + this.getMin()) / 510;
-      }
-      return this._l;
-    }
-    getValue() {
-      if (typeof this._v === "undefined") {
-        this._v = this.getMax() / 255;
-      }
-      return this._v;
-    }
-    /**
-     * Returns the perceived brightness of the color, from 0-255.
-     * Note: this is not the b of HSB
-     * @see http://www.w3.org/TR/AERT#color-contrast
-     */
-    getBrightness() {
-      if (typeof this._brightness === "undefined") {
-        this._brightness = (this.r * 299 + this.g * 587 + this.b * 114) / 1e3;
-      }
-      return this._brightness;
-    }
-    // ======================== Func ========================
-    darken(amount = 10) {
-      const h = this.getHue();
-      const s = this.getSaturation();
-      let l2 = this.getLightness() - amount / 100;
-      if (l2 < 0) {
-        l2 = 0;
-      }
-      return this._c({
-        h,
-        s,
-        l: l2,
-        a: this.a
-      });
-    }
-    lighten(amount = 10) {
-      const h = this.getHue();
-      const s = this.getSaturation();
-      let l2 = this.getLightness() + amount / 100;
-      if (l2 > 1) {
-        l2 = 1;
-      }
-      return this._c({
-        h,
-        s,
-        l: l2,
-        a: this.a
-      });
-    }
-    /**
-     * Mix the current color a given amount with another color, from 0 to 100.
-     * 0 means no mixing (return current color).
-     */
-    mix(input, amount = 50) {
-      const color = this._c(input);
-      const p = amount / 100;
-      const calc = (key) => (color[key] - this[key]) * p + this[key];
-      const rgba = {
-        r: round2(calc("r")),
-        g: round2(calc("g")),
-        b: round2(calc("b")),
-        a: round2(calc("a") * 100) / 100
-      };
-      return this._c(rgba);
-    }
-    /**
-     * Mix the color with pure white, from 0 to 100.
-     * Providing 0 will do nothing, providing 100 will always return white.
-     */
-    tint(amount = 10) {
-      return this.mix({
-        r: 255,
-        g: 255,
-        b: 255,
-        a: 1
-      }, amount);
-    }
-    /**
-     * Mix the color with pure black, from 0 to 100.
-     * Providing 0 will do nothing, providing 100 will always return black.
-     */
-    shade(amount = 10) {
-      return this.mix({
-        r: 0,
-        g: 0,
-        b: 0,
-        a: 1
-      }, amount);
-    }
-    onBackground(background) {
-      const bg = this._c(background);
-      const alpha = this.a + bg.a * (1 - this.a);
-      const calc = (key) => {
-        return round2((this[key] * this.a + bg[key] * bg.a * (1 - this.a)) / alpha);
-      };
-      return this._c({
-        r: calc("r"),
-        g: calc("g"),
-        b: calc("b"),
-        a: alpha
-      });
-    }
-    // ======================= Status =======================
-    isDark() {
-      return this.getBrightness() < 128;
-    }
-    isLight() {
-      return this.getBrightness() >= 128;
-    }
-    // ======================== MISC ========================
-    equals(other) {
-      return this.r === other.r && this.g === other.g && this.b === other.b && this.a === other.a;
-    }
-    clone() {
-      return this._c(this);
-    }
-    // ======================= Format =======================
-    toHexString() {
-      let hex2 = "#";
-      const rHex = (this.r || 0).toString(16);
-      hex2 += rHex.length === 2 ? rHex : "0" + rHex;
-      const gHex = (this.g || 0).toString(16);
-      hex2 += gHex.length === 2 ? gHex : "0" + gHex;
-      const bHex = (this.b || 0).toString(16);
-      hex2 += bHex.length === 2 ? bHex : "0" + bHex;
-      if (typeof this.a === "number" && this.a >= 0 && this.a < 1) {
-        const aHex = round2(this.a * 255).toString(16);
-        hex2 += aHex.length === 2 ? aHex : "0" + aHex;
-      }
-      return hex2;
-    }
-    /** CSS support color pattern */
-    toHsl() {
-      return {
-        h: this.getHue(),
-        s: this.getSaturation(),
-        l: this.getLightness(),
-        a: this.a
-      };
-    }
-    /** CSS support color pattern */
-    toHslString() {
-      const h = this.getHue();
-      const s = round2(this.getSaturation() * 100);
-      const l2 = round2(this.getLightness() * 100);
-      return this.a !== 1 ? `hsla(${h},${s}%,${l2}%,${this.a})` : `hsl(${h},${s}%,${l2}%)`;
-    }
-    /** Same as toHsb */
-    toHsv() {
-      return {
-        h: this.getHue(),
-        s: this.getSaturation(),
-        v: this.getValue(),
-        a: this.a
-      };
-    }
-    toRgb() {
-      return {
-        r: this.r,
-        g: this.g,
-        b: this.b,
-        a: this.a
-      };
-    }
-    toRgbString() {
-      return this.a !== 1 ? `rgba(${this.r},${this.g},${this.b},${this.a})` : `rgb(${this.r},${this.g},${this.b})`;
-    }
-    toString() {
-      return this.toRgbString();
-    }
-    // ====================== Privates ======================
-    /** Return a new FastColor object with one channel changed */
-    _sc(rgb, value, max) {
-      const clone = this.clone();
-      clone[rgb] = limitRange2(value, max);
-      return clone;
-    }
-    _c(input) {
-      return new this.constructor(input);
-    }
-    getMax() {
-      if (typeof this._max === "undefined") {
-        this._max = Math.max(this.r, this.g, this.b);
-      }
-      return this._max;
-    }
-    getMin() {
-      if (typeof this._min === "undefined") {
-        this._min = Math.min(this.r, this.g, this.b);
-      }
-      return this._min;
-    }
-    fromHexString(trimStr) {
-      const withoutPrefix = trimStr.replace("#", "");
-      function connectNum(index1, index2) {
-        return parseInt(withoutPrefix[index1] + withoutPrefix[index2 || index1], 16);
-      }
-      if (withoutPrefix.length < 6) {
-        this.r = connectNum(0);
-        this.g = connectNum(1);
-        this.b = connectNum(2);
-        this.a = withoutPrefix[3] ? connectNum(3) / 255 : 1;
-      } else {
-        this.r = connectNum(0, 1);
-        this.g = connectNum(2, 3);
-        this.b = connectNum(4, 5);
-        this.a = withoutPrefix[6] ? connectNum(6, 7) / 255 : 1;
-      }
-    }
-    fromHsl({
-      h,
-      s,
-      l: l2,
-      a
-    }) {
-      this._h = h % 360;
-      this._s = s;
-      this._l = l2;
-      this.a = typeof a === "number" ? a : 1;
-      if (s <= 0) {
-        const rgb = round2(l2 * 255);
-        this.r = rgb;
-        this.g = rgb;
-        this.b = rgb;
-      }
-      let r2 = 0, g = 0, b = 0;
-      const huePrime = h / 60;
-      const chroma = (1 - Math.abs(2 * l2 - 1)) * s;
-      const secondComponent = chroma * (1 - Math.abs(huePrime % 2 - 1));
-      if (huePrime >= 0 && huePrime < 1) {
-        r2 = chroma;
-        g = secondComponent;
-      } else if (huePrime >= 1 && huePrime < 2) {
-        r2 = secondComponent;
-        g = chroma;
-      } else if (huePrime >= 2 && huePrime < 3) {
-        g = chroma;
-        b = secondComponent;
-      } else if (huePrime >= 3 && huePrime < 4) {
-        g = secondComponent;
-        b = chroma;
-      } else if (huePrime >= 4 && huePrime < 5) {
-        r2 = secondComponent;
-        b = chroma;
-      } else if (huePrime >= 5 && huePrime < 6) {
-        r2 = chroma;
-        b = secondComponent;
-      }
-      const lightnessModification = l2 - chroma / 2;
-      this.r = round2((r2 + lightnessModification) * 255);
-      this.g = round2((g + lightnessModification) * 255);
-      this.b = round2((b + lightnessModification) * 255);
-    }
-    fromHsv({
-      h,
-      s,
-      v,
-      a
-    }) {
-      this._h = h % 360;
-      this._s = s;
-      this._v = v;
-      this.a = typeof a === "number" ? a : 1;
-      const vv = round2(v * 255);
-      this.r = vv;
-      this.g = vv;
-      this.b = vv;
-      if (s <= 0) {
-        return;
-      }
-      const hh = h / 60;
-      const i = Math.floor(hh);
-      const ff = hh - i;
-      const p = round2(v * (1 - s) * 255);
-      const q = round2(v * (1 - s * ff) * 255);
-      const t2 = round2(v * (1 - s * (1 - ff)) * 255);
-      switch (i) {
-        case 0:
-          this.g = t2;
-          this.b = p;
-          break;
-        case 1:
-          this.r = q;
-          this.b = p;
-          break;
-        case 2:
-          this.r = p;
-          this.b = t2;
-          break;
-        case 3:
-          this.r = p;
-          this.g = q;
-          break;
-        case 4:
-          this.r = t2;
-          this.g = p;
-          break;
-        case 5:
-        default:
-          this.g = p;
-          this.b = q;
-          break;
-      }
-    }
-    fromHsvString(trimStr) {
-      const cells = splitColorStr2(trimStr, parseHSVorHSL2);
-      this.fromHsv({
-        h: cells[0],
-        s: cells[1],
-        v: cells[2],
-        a: cells[3]
-      });
-    }
-    fromHslString(trimStr) {
-      const cells = splitColorStr2(trimStr, parseHSVorHSL2);
-      this.fromHsl({
-        h: cells[0],
-        s: cells[1],
-        l: cells[2],
-        a: cells[3]
-      });
-    }
-    fromRgbString(trimStr) {
-      const cells = splitColorStr2(trimStr, (num, txt) => (
-        // Convert percentage to number. e.g. 50% -> 128
-        txt.includes("%") ? round2(num / 100 * 255) : num
-      ));
-      this.r = cells[0];
-      this.g = cells[1];
-      this.b = cells[2];
-      this.a = cells[3];
-    }
-  };
-
   // node_modules/@rc-component/color-picker/es/color.js
   var _excluded7 = ["b"];
   var _excluded23 = ["v"];
@@ -37371,7 +36899,7 @@
     return Math.round(Number(value || 0));
   };
   var convertHsb2Hsv = function convertHsb2Hsv2(color) {
-    if (color instanceof FastColor2) {
+    if (color instanceof FastColor) {
       return color;
     }
     if (color && _typeof(color) === "object" && "h" in color && "b" in color) {
@@ -37415,7 +36943,7 @@
       }
     }]);
     return Color2;
-  }(FastColor2);
+  }(FastColor);
 
   // node_modules/@rc-component/color-picker/es/util.js
   var ColorPickerPrefixCls = "rc-color-picker";
@@ -44470,7 +43998,7 @@
       title = true,
       paragraph = true,
       active,
-      round: round4
+      round: round3
     } = props;
     const {
       getPrefixCls,
@@ -44517,7 +44045,7 @@
         [`${prefixCls}-with-avatar`]: hasAvatar,
         [`${prefixCls}-active`]: active,
         [`${prefixCls}-rtl`]: direction === "rtl",
-        [`${prefixCls}-round`]: round4
+        [`${prefixCls}-round`]: round3
       }, contextClassName, className, rootClassName, hashId, cssVarCls);
       return wrapCSSVar(/* @__PURE__ */ React121.createElement("div", {
         className: cls,
@@ -69239,6 +68767,10 @@
   var DeleteOutlined = { "icon": { "tag": "svg", "attrs": { "viewBox": "64 64 896 896", "focusable": "false" }, "children": [{ "tag": "path", "attrs": { "d": "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z" } }] }, "name": "delete", "theme": "outlined" };
   var DeleteOutlined_default = DeleteOutlined;
 
+  // node_modules/@ant-design/icons-svg/es/asn/DownloadOutlined.js
+  var DownloadOutlined = { "icon": { "tag": "svg", "attrs": { "viewBox": "64 64 896 896", "focusable": "false" }, "children": [{ "tag": "path", "attrs": { "d": "M505.7 661a8 8 0 0012.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" } }] }, "name": "download", "theme": "outlined" };
+  var DownloadOutlined_default = DownloadOutlined;
+
   // node_modules/antd/node_modules/@ant-design/icons/es/icons/EditOutlined.js
   var React307 = __toESM(require_react());
 
@@ -69426,6 +68958,10 @@
     RefIcon31.displayName = "PlusSquareOutlined";
   }
   var PlusSquareOutlined_default2 = RefIcon31;
+
+  // node_modules/@ant-design/icons-svg/es/asn/UploadOutlined.js
+  var UploadOutlined = { "icon": { "tag": "svg", "attrs": { "viewBox": "64 64 896 896", "focusable": "false" }, "children": [{ "tag": "path", "attrs": { "d": "M400 317.7h73.9V656c0 4.4 3.6 8 8 8h60c4.4 0 8-3.6 8-8V317.7H624c6.7 0 10.4-7.7 6.3-12.9L518.3 163a8 8 0 00-12.6 0l-112 141.7c-4.1 5.3-.4 13 6.3 13zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" } }] }, "name": "upload", "theme": "outlined" };
+  var UploadOutlined_default = UploadOutlined;
 
   // node_modules/antd/es/table/Table.js
   var React373 = __toESM(require_react());
@@ -80277,7 +79813,7 @@
   }) => {
     const filterOption = (input, option) => (option?.name ?? "").toLowerCase().includes(input.toLowerCase()) || (option?.code ?? "").toLowerCase().includes(input.toLowerCase());
     return (
-      // Если label передается, можно его здесь рендерить, 
+      // Если label передается, можно его здесь рендерить,
       // но лучше делать это в родительском компоненте для гибкости
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         select_default,
@@ -80291,10 +79827,20 @@
           placeholder,
           showSearch,
           filterOption,
-          optionRender: (option) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: option.data.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(tag_default, { children: option.data.code.toUpperCase() })
-          ] }),
+          optionRender: (option) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "div",
+            {
+              style: {
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center"
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: option.data.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(tag_default, { children: option.data.code.toUpperCase() })
+              ]
+            }
+          ),
           fieldNames: { label: "name", value: "code" },
           "aria-label": label || placeholder
         }
@@ -80309,7 +79855,7 @@
     shouldForwardProp: (prop) => prop !== "$isLoadingForStyle" && prop !== "$progress"
   })`
     position: relative; // Для позиционирования псевдоэлемента
-    overflow: hidden;   // Обрезаем псевдоэлемент по границам кнопки
+    overflow: hidden; // Обрезаем псевдоэлемент по границам кнопки
 
     // Стили для псевдоэлемента прогресса
     &::before {
@@ -80352,8 +79898,16 @@
   };
 
   // src/utils/notifications.ts
+  var DEFAULT_DURATION2 = 2.5;
   var ERROR_DURATION = 4;
   var PLACEMENT = "bottomRight";
+  function showSuccessNotification(message) {
+    notification_default.success({
+      message,
+      duration: DEFAULT_DURATION2,
+      placement: PLACEMENT
+    });
+  }
   function showErrorNotification(message) {
     notification_default.error({
       message,
@@ -80362,10 +79916,85 @@
     });
   }
 
-  // src/ui-sizes.ts
-  var TRANSLATOR_UI_SIZE = { width: 340, height: 340 };
+  // src/config/languages.ts
+  var languageOptions = [
+    { name: "English", code: "en" },
+    { name: "Russian", code: "ru" },
+    { name: "Estonian", code: "et" },
+    { name: "German", code: "de" },
+    { name: "French", code: "fr" },
+    { name: "Spanish", code: "es" },
+    { name: "Italian", code: "it" },
+    { name: "Portuguese", code: "pt" },
+    { name: "Romanian", code: "ro" },
+    { name: "Japanese", code: "ja" },
+    { name: "Kazakh", code: "kk" },
+    { name: "Korean", code: "ko" },
+    { name: "Chinese (Simp)", code: "zh-CN" },
+    { name: "Polish", code: "pl" },
+    { name: "Turkish", code: "tr" },
+    { name: "Ukrainian", code: "uk" }
+  ];
+  var apiOptions = [
+    { name: "Google Translate", code: "google" },
+    { name: "Azure Translator", code: "azure" },
+    { name: "LibreTranslate", code: "libre" },
+    { name: "MyMemory", code: "mymemory" }
+  ];
+
+  // src/message-helpers.ts
+  function extractErrorMessage(payload, rest) {
+    if (typeof payload === "string" && payload.trim()) {
+      return payload;
+    }
+    if (payload && typeof payload === "object" && "error" in payload) {
+      const nested = payload.error;
+      if (typeof nested === "string" && nested.trim()) {
+        return nested;
+      }
+    }
+    if (rest && typeof rest.error === "string" && rest.error.trim()) {
+      return rest.error;
+    }
+    return "An unknown error occurred.";
+  }
+
+  // src/utils/ui-post-message.ts
+  function postMessageLegacy(type5, fields) {
+    parent.postMessage({ pluginMessage: { type: type5, ...fields } }, "*");
+  }
+
+  // src/config/library-save-target.ts
+  var NO_LIBRARY_SAVE_ID = "__no_save__";
+
+  // src/config/ui-sizes.ts
+  var TRANSLATOR_UI_SIZE = { width: 340, height: 480 };
   var DICTIONARY_UI_MEDIUM = { width: 800, height: 600 };
   var DICTIONARY_UI_LARGE = { width: 1280, height: 800 };
+
+  // src/config/libre-storage.ts
+  var DEFAULT_LIBRE_BASE_URL = "https://libretranslate.de";
+
+  // src/config/libre-domains.ts
+  var BUILTIN_LIBRE_ORIGINS = /* @__PURE__ */ new Set([
+    "https://libretranslate.de",
+    "https://libretranslate.com",
+    "https://translate.argosopentech.com",
+    DEFAULT_LIBRE_BASE_URL
+  ]);
+  function normalizeLibreOrigin(url2) {
+    try {
+      const parsed = new URL(url2.trim());
+      return parsed.origin;
+    } catch {
+      return null;
+    }
+  }
+  function isLikelyAllowedLibreOrigin(url2) {
+    const origin = normalizeLibreOrigin(url2);
+    if (!origin) return false;
+    return BUILTIN_LIBRE_ORIGINS.has(origin);
+  }
 
   // src/components/DictionaryView.tsx
   var import_react123 = __toESM(require_react());
@@ -80532,8 +80161,8 @@
   };
 
   // node_modules/@ant-design/colors/node_modules/@ant-design/fast-color/es/FastColor.js
-  var round3 = Math.round;
-  function splitColorStr3(str, parseNum) {
+  var round2 = Math.round;
+  function splitColorStr2(str, parseNum) {
     const match3 = str.replace(/^[^(]*\((.*)/, "$1").replace(/\).*/, "").match(/\d*\.?\d+%?/g) || [];
     const numList = match3.map((item) => parseFloat(item));
     for (let i = 0; i < 3; i += 1) {
@@ -80546,8 +80175,8 @@
     }
     return numList;
   }
-  var parseHSVorHSL3 = (num, _, index2) => index2 === 0 ? num : num / 100;
-  function limitRange3(value, max) {
+  var parseHSVorHSL2 = (num, _, index2) => index2 === 0 ? num : num / 100;
+  function limitRange2(value, max) {
     const mergedMax = max || 255;
     if (value > mergedMax) {
       return mergedMax;
@@ -80557,7 +80186,7 @@
     }
     return value;
   }
-  var FastColor3 = class _FastColor {
+  var FastColor2 = class _FastColor {
     /**
      * All FastColor objects are valid. So isValid is always true. This property is kept to be compatible with TinyColor.
      */
@@ -80624,10 +80253,10 @@
         this._l = input._l;
         this._v = input._v;
       } else if (matchFormat("rgb")) {
-        this.r = limitRange3(input.r);
-        this.g = limitRange3(input.g);
-        this.b = limitRange3(input.b);
-        this.a = typeof input.a === "number" ? limitRange3(input.a, 1) : 1;
+        this.r = limitRange2(input.r);
+        this.g = limitRange2(input.g);
+        this.b = limitRange2(input.b);
+        this.a = typeof input.a === "number" ? limitRange2(input.a, 1) : 1;
       } else if (matchFormat("hsl")) {
         this.fromHsl(input);
       } else if (matchFormat("hsv")) {
@@ -80675,7 +80304,7 @@
         if (delta === 0) {
           this._h = 0;
         } else {
-          this._h = round3(60 * (this.r === this.getMax() ? (this.g - this.b) / delta + (this.g < this.b ? 6 : 0) : this.g === this.getMax() ? (this.b - this.r) / delta + 2 : (this.r - this.g) / delta + 4));
+          this._h = round2(60 * (this.r === this.getMax() ? (this.g - this.b) / delta + (this.g < this.b ? 6 : 0) : this.g === this.getMax() ? (this.b - this.r) / delta + 2 : (this.r - this.g) / delta + 4));
         }
       }
       return this._h;
@@ -80752,10 +80381,10 @@
       const p = amount / 100;
       const calc = (key) => (color[key] - this[key]) * p + this[key];
       const rgba = {
-        r: round3(calc("r")),
-        g: round3(calc("g")),
-        b: round3(calc("b")),
-        a: round3(calc("a") * 100) / 100
+        r: round2(calc("r")),
+        g: round2(calc("g")),
+        b: round2(calc("b")),
+        a: round2(calc("a") * 100) / 100
       };
       return this._c(rgba);
     }
@@ -80787,7 +80416,7 @@
       const bg = this._c(background);
       const alpha = this.a + bg.a * (1 - this.a);
       const calc = (key) => {
-        return round3((this[key] * this.a + bg[key] * bg.a * (1 - this.a)) / alpha);
+        return round2((this[key] * this.a + bg[key] * bg.a * (1 - this.a)) / alpha);
       };
       return this._c({
         r: calc("r"),
@@ -80820,7 +80449,7 @@
       const bHex = (this.b || 0).toString(16);
       hex2 += bHex.length === 2 ? bHex : "0" + bHex;
       if (typeof this.a === "number" && this.a >= 0 && this.a < 1) {
-        const aHex = round3(this.a * 255).toString(16);
+        const aHex = round2(this.a * 255).toString(16);
         hex2 += aHex.length === 2 ? aHex : "0" + aHex;
       }
       return hex2;
@@ -80837,8 +80466,8 @@
     /** CSS support color pattern */
     toHslString() {
       const h = this.getHue();
-      const s = round3(this.getSaturation() * 100);
-      const l2 = round3(this.getLightness() * 100);
+      const s = round2(this.getSaturation() * 100);
+      const l2 = round2(this.getLightness() * 100);
       return this.a !== 1 ? `hsla(${h},${s}%,${l2}%,${this.a})` : `hsl(${h},${s}%,${l2}%)`;
     }
     /** Same as toHsb */
@@ -80868,7 +80497,7 @@
     /** Return a new FastColor object with one channel changed */
     _sc(rgb, value, max) {
       const clone = this.clone();
-      clone[rgb] = limitRange3(value, max);
+      clone[rgb] = limitRange2(value, max);
       return clone;
     }
     _c(input) {
@@ -80914,7 +80543,7 @@
       this._l = l2;
       this.a = typeof a === "number" ? a : 1;
       if (s <= 0) {
-        const rgb = round3(l2 * 255);
+        const rgb = round2(l2 * 255);
         this.r = rgb;
         this.g = rgb;
         this.b = rgb;
@@ -80943,9 +80572,9 @@
         b = secondComponent;
       }
       const lightnessModification = l2 - chroma / 2;
-      this.r = round3((r2 + lightnessModification) * 255);
-      this.g = round3((g + lightnessModification) * 255);
-      this.b = round3((b + lightnessModification) * 255);
+      this.r = round2((r2 + lightnessModification) * 255);
+      this.g = round2((g + lightnessModification) * 255);
+      this.b = round2((b + lightnessModification) * 255);
     }
     fromHsv({
       h,
@@ -80957,7 +80586,7 @@
       this._s = s;
       this._v = v;
       this.a = typeof a === "number" ? a : 1;
-      const vv = round3(v * 255);
+      const vv = round2(v * 255);
       this.r = vv;
       this.g = vv;
       this.b = vv;
@@ -80967,9 +80596,9 @@
       const hh = h / 60;
       const i = Math.floor(hh);
       const ff = hh - i;
-      const p = round3(v * (1 - s) * 255);
-      const q = round3(v * (1 - s * ff) * 255);
-      const t2 = round3(v * (1 - s * (1 - ff)) * 255);
+      const p = round2(v * (1 - s) * 255);
+      const q = round2(v * (1 - s * ff) * 255);
+      const t2 = round2(v * (1 - s * (1 - ff)) * 255);
       switch (i) {
         case 0:
           this.g = t2;
@@ -80999,7 +80628,7 @@
       }
     }
     fromHsvString(trimStr) {
-      const cells = splitColorStr3(trimStr, parseHSVorHSL3);
+      const cells = splitColorStr2(trimStr, parseHSVorHSL2);
       this.fromHsv({
         h: cells[0],
         s: cells[1],
@@ -81008,7 +80637,7 @@
       });
     }
     fromHslString(trimStr) {
-      const cells = splitColorStr3(trimStr, parseHSVorHSL3);
+      const cells = splitColorStr2(trimStr, parseHSVorHSL2);
       this.fromHsl({
         h: cells[0],
         s: cells[1],
@@ -81017,9 +80646,9 @@
       });
     }
     fromRgbString(trimStr) {
-      const cells = splitColorStr3(trimStr, (num, txt) => (
+      const cells = splitColorStr2(trimStr, (num, txt) => (
         // Convert percentage to number. e.g. 50% -> 128
-        txt.includes("%") ? round3(num / 100 * 255) : num
+        txt.includes("%") ? round2(num / 100 * 255) : num
       ));
       this.r = cells[0];
       this.g = cells[1];
@@ -81116,10 +80745,10 @@
   }
   function generate3(color, opts = {}) {
     const patterns = [];
-    const pColor = new FastColor3(color);
+    const pColor = new FastColor2(color);
     const hsv = pColor.toHsv();
     for (let i = lightColorCount2; i > 0; i -= 1) {
-      const c = new FastColor3({
+      const c = new FastColor2({
         h: getHue2(hsv, i, true),
         s: getSaturation2(hsv, i, true),
         v: getValue3(hsv, i, true)
@@ -81128,7 +80757,7 @@
     }
     patterns.push(pColor);
     for (let i = 1; i <= darkColorCount2; i += 1) {
-      const c = new FastColor3({
+      const c = new FastColor2({
         h: getHue2(hsv, i),
         s: getSaturation2(hsv, i),
         v: getValue3(hsv, i)
@@ -81139,7 +80768,7 @@
       return darkColorMap2.map(({
         index: index2,
         amount
-      }) => new FastColor3(opts.backgroundColor || "#141414").mix(patterns[index2], amount).toHexString());
+      }) => new FastColor2(opts.backgroundColor || "#141414").mix(patterns[index2], amount).toHexString());
     }
     return patterns.map((c) => c.toHexString());
   }
@@ -81723,7 +81352,7 @@ ${mergedStyleStr}
   }
   var DeleteOutlined_default2 = RefIcon33;
 
-  // node_modules/@ant-design/icons/es/icons/MenuFoldOutlined.js
+  // node_modules/@ant-design/icons/es/icons/DownloadOutlined.js
   var React393 = __toESM(require_react());
   function _extends5() {
     _extends5 = Object.assign ? Object.assign.bind() : function(target) {
@@ -81739,17 +81368,17 @@ ${mergedStyleStr}
     };
     return _extends5.apply(this, arguments);
   }
-  var MenuFoldOutlined2 = (props, ref) => /* @__PURE__ */ React393.createElement(AntdIcon_default2, _extends5({}, props, {
+  var DownloadOutlined2 = (props, ref) => /* @__PURE__ */ React393.createElement(AntdIcon_default2, _extends5({}, props, {
     ref,
-    icon: MenuFoldOutlined_default
+    icon: DownloadOutlined_default
   }));
-  var RefIcon34 = /* @__PURE__ */ React393.forwardRef(MenuFoldOutlined2);
+  var RefIcon34 = /* @__PURE__ */ React393.forwardRef(DownloadOutlined2);
   if (true) {
-    RefIcon34.displayName = "MenuFoldOutlined";
+    RefIcon34.displayName = "DownloadOutlined";
   }
-  var MenuFoldOutlined_default2 = RefIcon34;
+  var DownloadOutlined_default2 = RefIcon34;
 
-  // node_modules/@ant-design/icons/es/icons/MenuUnfoldOutlined.js
+  // node_modules/@ant-design/icons/es/icons/MenuFoldOutlined.js
   var React394 = __toESM(require_react());
   function _extends6() {
     _extends6 = Object.assign ? Object.assign.bind() : function(target) {
@@ -81765,17 +81394,17 @@ ${mergedStyleStr}
     };
     return _extends6.apply(this, arguments);
   }
-  var MenuUnfoldOutlined2 = (props, ref) => /* @__PURE__ */ React394.createElement(AntdIcon_default2, _extends6({}, props, {
+  var MenuFoldOutlined2 = (props, ref) => /* @__PURE__ */ React394.createElement(AntdIcon_default2, _extends6({}, props, {
     ref,
-    icon: MenuUnfoldOutlined_default
+    icon: MenuFoldOutlined_default
   }));
-  var RefIcon35 = /* @__PURE__ */ React394.forwardRef(MenuUnfoldOutlined2);
+  var RefIcon35 = /* @__PURE__ */ React394.forwardRef(MenuFoldOutlined2);
   if (true) {
-    RefIcon35.displayName = "MenuUnfoldOutlined";
+    RefIcon35.displayName = "MenuFoldOutlined";
   }
-  var MenuUnfoldOutlined_default2 = RefIcon35;
+  var MenuFoldOutlined_default2 = RefIcon35;
 
-  // node_modules/@ant-design/icons/es/icons/PlusOutlined.js
+  // node_modules/@ant-design/icons/es/icons/MenuUnfoldOutlined.js
   var React395 = __toESM(require_react());
   function _extends7() {
     _extends7 = Object.assign ? Object.assign.bind() : function(target) {
@@ -81791,17 +81420,17 @@ ${mergedStyleStr}
     };
     return _extends7.apply(this, arguments);
   }
-  var PlusOutlined2 = (props, ref) => /* @__PURE__ */ React395.createElement(AntdIcon_default2, _extends7({}, props, {
+  var MenuUnfoldOutlined2 = (props, ref) => /* @__PURE__ */ React395.createElement(AntdIcon_default2, _extends7({}, props, {
     ref,
-    icon: PlusOutlined_default
+    icon: MenuUnfoldOutlined_default
   }));
-  var RefIcon36 = /* @__PURE__ */ React395.forwardRef(PlusOutlined2);
+  var RefIcon36 = /* @__PURE__ */ React395.forwardRef(MenuUnfoldOutlined2);
   if (true) {
-    RefIcon36.displayName = "PlusOutlined";
+    RefIcon36.displayName = "MenuUnfoldOutlined";
   }
-  var PlusOutlined_default2 = RefIcon36;
+  var MenuUnfoldOutlined_default2 = RefIcon36;
 
-  // node_modules/@ant-design/icons/es/icons/SearchOutlined.js
+  // node_modules/@ant-design/icons/es/icons/PlusOutlined.js
   var React396 = __toESM(require_react());
   function _extends8() {
     _extends8 = Object.assign ? Object.assign.bind() : function(target) {
@@ -81817,15 +81446,67 @@ ${mergedStyleStr}
     };
     return _extends8.apply(this, arguments);
   }
-  var SearchOutlined4 = (props, ref) => /* @__PURE__ */ React396.createElement(AntdIcon_default2, _extends8({}, props, {
+  var PlusOutlined2 = (props, ref) => /* @__PURE__ */ React396.createElement(AntdIcon_default2, _extends8({}, props, {
+    ref,
+    icon: PlusOutlined_default
+  }));
+  var RefIcon37 = /* @__PURE__ */ React396.forwardRef(PlusOutlined2);
+  if (true) {
+    RefIcon37.displayName = "PlusOutlined";
+  }
+  var PlusOutlined_default2 = RefIcon37;
+
+  // node_modules/@ant-design/icons/es/icons/SearchOutlined.js
+  var React397 = __toESM(require_react());
+  function _extends9() {
+    _extends9 = Object.assign ? Object.assign.bind() : function(target) {
+      for (var i = 1; i < arguments.length; i++) {
+        var source = arguments[i];
+        for (var key in source) {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            target[key] = source[key];
+          }
+        }
+      }
+      return target;
+    };
+    return _extends9.apply(this, arguments);
+  }
+  var SearchOutlined4 = (props, ref) => /* @__PURE__ */ React397.createElement(AntdIcon_default2, _extends9({}, props, {
     ref,
     icon: SearchOutlined_default
   }));
-  var RefIcon37 = /* @__PURE__ */ React396.forwardRef(SearchOutlined4);
+  var RefIcon38 = /* @__PURE__ */ React397.forwardRef(SearchOutlined4);
   if (true) {
-    RefIcon37.displayName = "SearchOutlined";
+    RefIcon38.displayName = "SearchOutlined";
   }
-  var SearchOutlined_default3 = RefIcon37;
+  var SearchOutlined_default3 = RefIcon38;
+
+  // node_modules/@ant-design/icons/es/icons/UploadOutlined.js
+  var React398 = __toESM(require_react());
+  function _extends10() {
+    _extends10 = Object.assign ? Object.assign.bind() : function(target) {
+      for (var i = 1; i < arguments.length; i++) {
+        var source = arguments[i];
+        for (var key in source) {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            target[key] = source[key];
+          }
+        }
+      }
+      return target;
+    };
+    return _extends10.apply(this, arguments);
+  }
+  var UploadOutlined2 = (props, ref) => /* @__PURE__ */ React398.createElement(AntdIcon_default2, _extends10({}, props, {
+    ref,
+    icon: UploadOutlined_default
+  }));
+  var RefIcon39 = /* @__PURE__ */ React398.forwardRef(UploadOutlined2);
+  if (true) {
+    RefIcon39.displayName = "UploadOutlined";
+  }
+  var UploadOutlined_default2 = RefIcon39;
 
   // src/components/LibrarySidebar.tsx
   var import_react121 = __toESM(require_react());
@@ -81839,13 +81520,13 @@ ${mergedStyleStr}
     overflow: hidden; // <<< Добавляем, чтобы скрыть контент при сворачивании
 `;
   var ContentWrapper = newStyled.div`
-    flex-grow: 1; 
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
     /* Добавляем overflow для скроллбара */
     overflow-y: auto;
     // <<< Transition ТОЛЬКО для opacity, подстраиваем тайминги >>>
-    transition: opacity ${(props) => props.collapsed ? "0.1s" : "0.2s"} ease-in-out; 
+    transition: opacity ${(props) => props.collapsed ? "0.1s" : "0.2s"} ease-in-out;
     opacity: ${(props) => props.collapsed ? 0 : 1};
     // <<< Visibility меняется МГНОВЕННО >>>
     visibility: ${(props) => props.collapsed ? "hidden" : "visible"};
@@ -81865,7 +81546,7 @@ ${mergedStyleStr}
     padding: 8px 12px !important;
     cursor: pointer;
     background-color: ${(props) => props.$isActive ? "#e6f7ff" : "transparent"}; // Используем $isActive
-    border-radius: 4px; 
+    border-radius: 4px;
     margin-bottom: 4px !important;
     position: relative; // Для позиционирования кнопок
     height: 40px;
@@ -81878,24 +81559,25 @@ ${mergedStyleStr}
         }
     }
 
-    .ant-list-item-meta { // Стили для обертки меты, чтобы Input правильно растягивался
+    .ant-list-item-meta {
+        // Стили для обертки меты, чтобы Input правильно растягивался
         flex: 1;
-        min-width: 0; // Важно для flex item 
+        min-width: 0; // Важно для flex item
     }
 
     .ant-list-item-meta-title {
         margin-bottom: 0 !important;
         font-weight: ${(props) => props.$isActive ? "600" : "500"}; // Используем $isActive
-        white-space: nowrap; 
+        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     .ant-list-item-action {
         margin-left: 8px; // <<< Оставляем отступ
-        margin-inline-start:0 !important;
+        margin-inline-start: 0 !important;
     }
-    
+
     .delete-icon {
         opacity: 0;
         transition: opacity 0.2s ease-in-out;
@@ -81930,10 +81612,14 @@ ${mergedStyleStr}
     (0, import_react121.useEffect)(() => {
       const hasAutoCached = initialLibraries.some((lib) => lib.id === AUTO_CACHED_LIBRARY.id);
       if (hasAutoCached) {
-        console.log("[LibrarySidebar useEffect] Auto-Cached already present in initialLibraries. Setting state directly.");
+        console.log(
+          "[LibrarySidebar useEffect] Auto-Cached already present in initialLibraries. Setting state directly."
+        );
         setLibraries(initialLibraries);
       } else {
-        console.log("[LibrarySidebar useEffect] Auto-Cached not found in initialLibraries. Prepending it.");
+        console.log(
+          "[LibrarySidebar useEffect] Auto-Cached not found in initialLibraries. Prepending it."
+        );
         setLibraries([AUTO_CACHED_LIBRARY, ...initialLibraries]);
       }
     }, [initialLibraries]);
@@ -82031,8 +81717,8 @@ ${mergedStyleStr}
       setIsModalVisible(false);
       form.resetFields();
     };
-    const postMessage2 = (type5, payload) => {
-      parent.postMessage({ pluginMessage: { type: type5, ...payload } }, "*");
+    const postMessage2 = (type5, fields) => {
+      postMessageLegacy(type5, fields);
     };
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(SidebarContainer, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(ContentWrapper, { ref: contentWrapperRef, collapsed, children: [
@@ -82115,12 +81801,7 @@ ${mergedStyleStr}
                     )
                   ) : (
                     // <<< Рендерим название >>>
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                      list_default.Item.Meta,
-                      {
-                        title: item.name
-                      }
-                    )
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(list_default.Item.Meta, { title: item.name })
                   )
                 },
                 item.id
@@ -82169,147 +81850,163 @@ ${mergedStyleStr}
   // src/components/DictionaryView.tsx
   var import_jsx_runtime4 = __toESM(require_jsx_runtime());
   var { Sider: Sider2, Content: Content3 } = layout_default2;
-  var postMessage = (type5, payload) => {
-    parent.postMessage({ pluginMessage: { type: type5, ...payload } }, "*");
+  var postMessage = (type5, fields) => {
+    postMessageLegacy(type5, fields);
   };
   var LAST_ACTIVE_LIBRARY_ID_KEY = "lastActiveDictionaryLibraryId";
   var scrollbarStyles = css`
-  /* Стиль самого скроллбара - Глобальный (НЕ для таблицы antd) */
-  ::-webkit-scrollbar {
-    width: 9px; /* Чуть шире */
-    height: 9px; /* Чуть шире */
-  }
+    /* Стиль самого скроллбара - Глобальный (НЕ для таблицы antd) */
+    ::-webkit-scrollbar {
+        width: 9px; /* Чуть шире */
+        height: 9px; /* Чуть шире */
+    }
 
-  /* Стиль трека (фона) скроллбара - Глобальный (НЕ для таблицы antd) */
-  ::-webkit-scrollbar-track {
-    background: #f1f1f1; /* Добавляем светлый фон трека */
-    border-radius: 5px; /* Скругляем углы трека */
-  }
+    /* Стиль трека (фона) скроллбара - Глобальный (НЕ для таблицы antd) */
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1; /* Добавляем светлый фон трека */
+        border-radius: 5px; /* Скругляем углы трека */
+    }
 
-  /* Стиль ползунка скроллбара - Глобальный (НЕ для таблицы antd) */
-  ::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.35); /* Делаем немного заметнее по умолчанию */
-    border-radius: 5px; /* Полностью скругленные концы */
-    transition: background-color 0.2s ease-in-out; /* Плавный переход цвета */
-  }
+    /* Стиль ползунка скроллбара - Глобальный (НЕ для таблицы antd) */
+    ::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.35); /* Делаем немного заметнее по умолчанию */
+        border-radius: 5px; /* Полностью скругленные концы */
+        transition: background-color 0.2s ease-in-out; /* Плавный переход цвета */
+    }
 
-  /* Стиль ползунка при наведении - Глобальный (НЕ для таблицы antd) */
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(0, 0, 0, 0.55); /* Еще темнее при наведении */
-  }
+    /* Стиль ползунка при наведении - Глобальный (НЕ для таблицы antd) */
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0, 0, 0, 0.55); /* Еще темнее при наведении */
+    }
 
-  /* --- Стили для скроллбара таблицы Ant Design через стандартные свойства --- */
- 
-  /* Делаем тонким и задаем цвета по умолчанию */
-  .ant-table-wrapper .ant-table-body {
-    scrollbar-width: thin;
-    /* thumb track - используем цвета, похожие на ::-webkit-scrollbar-thumb */
-    /* Трек делаем чуть светлее фона #f1f1f1 */
-    scrollbar-color: rgba(0, 0, 0, 0.4) #f9f9f9; 
-  }
+    /* --- Стили для скроллбара таблицы Ant Design через стандартные свойства --- */
 
-  /* --- Применяем те же -webkit- стили к скроллбару таблицы Ant Design для единообразия --- */
-  .ant-table-wrapper .ant-table-body::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
-  }
+    /* Делаем тонким и задаем цвета по умолчанию */
+    .ant-table-wrapper .ant-table-body {
+        scrollbar-width: thin;
+        /* thumb track - используем цвета, похожие на ::-webkit-scrollbar-thumb */
+        /* Трек делаем чуть светлее фона #f1f1f1 */
+        scrollbar-color: rgba(0, 0, 0, 0.4) #f9f9f9;
+    }
 
-  .ant-table-wrapper .ant-table-body::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 5px;
-  }
+    /* --- Применяем те же -webkit- стили к скроллбару таблицы Ant Design для единообразия --- */
+    .ant-table-wrapper .ant-table-body::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
 
-  .ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.35);
-    border-radius: 5px;
-    transition: background-color 0.2s ease-in-out;
-  }
+    .ant-table-wrapper .ant-table-body::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 5px;
+    }
 
-  .ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(0, 0, 0, 0.55);
-  }
-  
+    .ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.35);
+        border-radius: 5px;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0, 0, 0, 0.55);
+    }
 `;
   var cellEditInputStyles = css`
-  .cell-edit-input.ant-input {
-    border: none !important;
-    box-shadow: none !important;
-    background-color: transparent !important;
-    padding: 0 !important;
-  }
-  .cell-edit-input.ant-input:focus {
-    border: none !important;
-    box-shadow: none !important;
-  }
+    .cell-edit-input.ant-input {
+        border: none !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+        padding: 0 !important;
+    }
+    .cell-edit-input.ant-input:focus {
+        border: none !important;
+        box-shadow: none !important;
+    }
 `;
   var cellStyles = css`
-  /* Стили для ячеек таблицы */
-  .dictionary-table .ant-table-cell {
-    position: relative;
-    transition: all 0.2s;
-    padding: 4px !important;
-  }
-  
-  /* Ховер на уровне ячейки таблицы */
-  .dictionary-table .ant-table-cell:hover {
-    outline: 1px solid #1890ff;
-    z-index: 20;
-  }
-  
-  /* Стиль ячейки в режиме редактирования */
-  .dictionary-table .ant-table-cell.editing {
-    outline: 1px solid #1890ff;
-    z-index: 2;
-  }
-  
-  /* Стили для внутреннего контейнера содержимого */
-  .dictionary-table .cell-wrapper {
-    min-height: 22px;
-    cursor: pointer;
-  }
+    .dictionary-table .ant-table-body,
+    .dictionary-table .ant-table-content {
+        overflow: auto;
+    }
+
+    .dictionary-table .ant-table-cell {
+        position: relative;
+        padding: 4px !important;
+        overflow: visible;
+    }
+
+    /* Inset-подсветка не обрезается overflow, в отличие от outline */
+    .dictionary-table tbody .ant-table-cell:hover,
+    .dictionary-table tbody .ant-table-cell.editing {
+        box-shadow: inset 0 0 0 1px #1890ff;
+        z-index: 2;
+    }
+
+    .dictionary-table .ant-table-cell-fix-left:hover,
+    .dictionary-table .ant-table-cell-fix-right:hover,
+    .dictionary-table .ant-table-cell-fix-left.editing,
+    .dictionary-table .ant-table-cell-fix-right.editing {
+        z-index: 3;
+    }
+
+    .dictionary-table .cell-wrapper {
+        min-height: 22px;
+        cursor: pointer;
+    }
+
+    /* Убираем тень фиксированной колонки при скролле до правого края */
+    .dictionary-table-root.dictionary-scrolled-end .ant-table-cell-fix-right::before,
+    .dictionary-table-root.dictionary-scrolled-end .ant-table-cell-fix-right-first::after {
+        box-shadow: none !important;
+    }
 `;
   var DictionaryViewContainer = newStyled(layout_default2)`
-  height: 100%;
-  background: #fff;
+    height: 100%;
+    background: #fff;
 `;
   var MainContent = newStyled(Content3)`
-  padding: 12px; // <<< Уменьшаем padding
-  display: flex;
-  flex-direction: column;
-  overflow: auto;
-  /* font-size: 10px; // <<< Убираем явный font-size, доверяем antd compact */
+    padding: 12px; // <<< Уменьшаем padding
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    /* font-size: 10px; // <<< Убираем явный font-size, доверяем antd compact */
 `;
   var TitleContainer = newStyled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px; // <<< Уменьшаем margin
-   max-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    max-height: 32px;
+    gap: 8px;
+`;
+  var HeaderToolbar = newStyled.div`
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+`;
+  var SearchInput = newStyled(input_default)`
+    flex: 1 1 auto;
+    min-width: ${(p) => p.$sizePreset === "large" ? "160px" : "100px"};
+    max-width: ${(p) => p.$sizePreset === "large" ? "420px" : "240px"};
 `;
   var TitleGroup = newStyled.div`
     display: flex;
     align-items: center;
-    gap: 6px; // <<< Уменьшаем gap
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 1;
 `;
   var PlaceholderText = newStyled.div`
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
-  border: 1px dashed #ccc;
-  border-radius: 4px;
-  min-height: 150px;
-`;
-  var ToolbarContainer = newStyled.div`
-    margin-bottom: 12px; // <<< Уменьшаем margin
+    flex-grow: 1;
     display: flex;
-    gap: 6px; // <<< Уменьшаем gap
     align-items: center;
-    /* flex-wrap: wrap; // <<< Убираем перенос */
-`;
-  var SearchInput = newStyled(input_default)`
-    max-width: 45%; // <<< Уменьшаем максимальную ширину
+    justify-content: center;
+    color: #888;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    min-height: 150px;
 `;
   var SiderToggleButton = newStyled(button_default2)`
     width: 40px;
@@ -82317,25 +82014,29 @@ ${mergedStyleStr}
     margin-right: 8px;
 `;
   var SizeSelectorRadioGroup = newStyled(radio_default2.Group)`
-  .ant-radio-button-wrapper {
-   padding: 0 6px; 
-   }
+    .ant-radio-button-wrapper {
+        padding: 0 6px;
+    }
 `;
   var CustomLangOverlay = newStyled.div`
-  position: absolute;
-  background-color: white;
-  border: 1px solid #d9d9d9;
-  border-radius: 6px;
-  padding: 8px; // <<< Уменьшаем padding
-  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
-  z-index: 1050; // Должен быть выше других элементов
-  display: flex;
-  flex-direction: column;
-  gap: 6px; // <<< Уменьшаем gap
+    position: absolute;
+    background-color: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 8px; // <<< Уменьшаем padding
+    box-shadow:
+        0 3px 6px -4px rgba(0, 0, 0, 0.12),
+        0 6px 16px 0 rgba(0, 0, 0, 0.08),
+        0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    z-index: 1050; // Должен быть выше других элементов
+    display: flex;
+    flex-direction: column;
+    gap: 6px; // <<< Уменьшаем gap
 `;
   var DictionaryView = ({
     onBackClick = () => console.log("Back requested"),
-    onResizeRequest = (preset) => console.log("Resize requested:", preset)
+    onResizeRequest = (preset) => console.log("Resize requested:", preset),
+    isTranslating = false
   }) => {
     const [currentSize, setCurrentSize] = import_react123.default.useState("medium");
     const [searchText, setSearchText] = (0, import_react123.useState)("");
@@ -82361,50 +82062,80 @@ ${mergedStyleStr}
     const addLangButtonRef = (0, import_react123.useRef)(null);
     const customLangOverlayRef = (0, import_react123.useRef)(null);
     const currentRequestIdRef = (0, import_react123.useRef)(null);
+    const importFileInputRef = (0, import_react123.useRef)(null);
+    const tableWrapperRef = (0, import_react123.useRef)(null);
     const [tableVisible, setTableVisible] = (0, import_react123.useState)(false);
     const [showLoader, setShowLoader] = (0, import_react123.useState)(false);
     (0, import_react123.useEffect)(() => {
-      let loaderTimer;
-      let tableTimer;
       if (isLoading && !currentConcepts || activeLibraryId && !currentConcepts) {
         setShowLoader(true);
         setTableVisible(false);
       } else if (!isLoading && currentConcepts) {
-        loaderTimer = setTimeout(() => {
-          setShowLoader(false);
-        }, 800);
-        tableTimer = setTimeout(() => {
-          setTableVisible(true);
-        }, 900);
+        setShowLoader(false);
+        setTableVisible(true);
       }
-      return () => {
-        clearTimeout(loaderTimer);
-        clearTimeout(tableTimer);
-      };
     }, [isLoading, currentConcepts, activeLibraryId]);
+    const applyLibrariesFromPayload = (libraries) => {
+      if (!libraries) return;
+      setLibraryInfo(libraries);
+    };
+    (0, import_react123.useEffect)(() => {
+      if (!tableVisible) return;
+      const syncTableScrollShadow = () => {
+        const wrapper = tableWrapperRef.current;
+        const body2 = wrapper?.querySelector(".ant-table-body");
+        if (!body2 || !wrapper) return;
+        const atEnd = body2.scrollLeft + body2.clientWidth >= body2.scrollWidth - 2;
+        wrapper.classList.toggle("dictionary-scrolled-end", atEnd);
+        const container2 = body2.closest(".ant-table-container");
+        if (container2 && atEnd) {
+          container2.classList.remove("ant-table-ping-right");
+        }
+      };
+      const body = tableWrapperRef.current?.querySelector(".ant-table-body");
+      body?.addEventListener("scroll", syncTableScrollShadow);
+      const raf3 = requestAnimationFrame(syncTableScrollShadow);
+      return () => {
+        cancelAnimationFrame(raf3);
+        body?.removeEventListener("scroll", syncTableScrollShadow);
+      };
+    }, [tableVisible, currentLangs, currentConcepts, debouncedSearchText]);
     (0, import_react123.useEffect)(() => {
       const requestId = `init-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
       currentRequestIdRef.current = requestId;
       console.log(`[DictionaryView Initial Fetch Effect #${requestId}] Running...`);
       const initialMessageHandler = (event) => {
-        const { type: type5, requestId: responseRequestId, ...payload } = event.data.pluginMessage || {};
+        const {
+          type: type5,
+          requestId: responseRequestId,
+          ...payload
+        } = event.data.pluginMessage || {};
         if (responseRequestId !== currentRequestIdRef.current) {
-          console.log(`[DictionaryView Initial Fetch Handler #${requestId}] Ignoring stale response (req: ${responseRequestId}, current: ${currentRequestIdRef.current}) for type: ${type5}`);
+          console.log(
+            `[DictionaryView Initial Fetch Handler #${requestId}] Ignoring stale response (req: ${responseRequestId}, current: ${currentRequestIdRef.current}) for type: ${type5}`
+          );
           return;
         }
         if (type5 === "dictionaryLibrariesResponse") {
           const libraries = payload?.libraries;
-          console.log(`[DictionaryView Initial Fetch Handler #${requestId}] Received libraries:`, libraries);
+          console.log(
+            `[DictionaryView Initial Fetch Handler #${requestId}] Received libraries:`,
+            libraries
+          );
           setLibraryInfo(libraries || []);
         } else if (type5 === "lastActiveLibraryIdResponse") {
           const value = payload?.value;
-          console.log(`[DictionaryView Initial Fetch Handler #${requestId}] Received last active library ID: ${value}`);
+          console.log(
+            `[DictionaryView Initial Fetch Handler #${requestId}] Received last active library ID: ${value}`
+          );
           setLastActiveId(value ?? null);
           setLastActiveIdLoaded(true);
         }
       };
       window.addEventListener("message", initialMessageHandler);
-      console.log(`[DictionaryView Initial Fetch Effect #${requestId}] Requesting initial data...`);
+      console.log(
+        `[DictionaryView Initial Fetch Effect #${requestId}] Requesting initial data...`
+      );
       postMessage("getDictionaryLibraries", { requestId });
       postMessage("getLastActiveLibraryId", { key: LAST_ACTIVE_LIBRARY_ID_KEY, requestId });
       return () => {
@@ -82414,7 +82145,9 @@ ${mergedStyleStr}
     }, []);
     (0, import_react123.useEffect)(() => {
       if (activeLibraryId) {
-        console.log(`[DictionaryView] Active library changed: ${activeLibraryId}. Fetching data...`);
+        console.log(
+          `[DictionaryView] Active library changed: ${activeLibraryId}. Fetching data...`
+        );
         setIsLoading(true);
         setError(null);
         setCurrentConcepts(null);
@@ -82432,7 +82165,9 @@ ${mergedStyleStr}
       const handleClickOutside = (event) => {
         const targetElement = event.target;
         if (targetElement.closest(".ant-select-dropdown")) {
-          console.log("[DictionaryView Custom Overlay] Click inside Select dropdown detected, ignoring.");
+          console.log(
+            "[DictionaryView Custom Overlay] Click inside Select dropdown detected, ignoring."
+          );
           return;
         }
         if (customLangOverlayVisible && customLangOverlayRef.current && !customLangOverlayRef.current.contains(event.target) && addLangButtonRef.current && !addLangButtonRef.current.contains(event.target)) {
@@ -82454,27 +82189,39 @@ ${mergedStyleStr}
         switch (type5) {
           case "lastActiveLibraryIdResponse":
             break;
-          case "dictionaryLibrariesResponse":
+          case "dictionaryLibrariesResponse": {
+            const libraries = payload?.libraries;
+            applyLibrariesFromPayload(libraries);
             break;
+          }
           case "dictionaryConceptsResponse":
-            console.log(`[DictionaryView handleMessage] Received dictionaryConceptsResponse for ${payload.libraryId}. Current active is ${activeLibraryId}.`);
+            console.log(
+              `[DictionaryView handleMessage] Received dictionaryConceptsResponse for ${payload.libraryId}. Current active is ${activeLibraryId}.`
+            );
             setIsLoading(false);
             if (payload.libraryId === activeLibraryId) {
               setCurrentConcepts(payload.concepts || {});
             } else {
-              console.warn(`[DictionaryView] Received concepts for inactive library ${payload.libraryId}. Current is ${activeLibraryId}. Ignoring data update, but stopping loader.`);
+              console.warn(
+                `[DictionaryView] Received concepts for inactive library ${payload.libraryId}. Current is ${activeLibraryId}. Ignoring data update, but stopping loader.`
+              );
             }
             break;
           case "dictionaryLanguagesResponse":
             if (payload.libraryId === activeLibraryId) {
               setCurrentLangs(payload.languages || []);
             } else {
-              console.warn(`[DictionaryView] Received languages for inactive library ${payload.libraryId}. Current is ${activeLibraryId}. Ignoring.`);
+              console.warn(
+                `[DictionaryView] Received languages for inactive library ${payload.libraryId}. Current is ${activeLibraryId}. Ignoring.`
+              );
             }
             break;
           case "dictionaryUpdateResponse":
             if (payload.success) {
-              console.log("[DictionaryView] Operation successful, refetching data for library:", activeLibraryId);
+              console.log(
+                "[DictionaryView] Operation successful, refetching data for library:",
+                activeLibraryId
+              );
               if (activeLibraryId) {
                 setIsLoading(true);
                 postMessage("getDictionaryConcepts", { libraryId: activeLibraryId });
@@ -82490,28 +82237,84 @@ ${mergedStyleStr}
             setIsCreatingConcept(false);
             break;
           case "dictionaryError":
-            setError(payload.error || "Unknown dictionary error.");
+            setError(
+              extractErrorMessage(
+                typeof payload.payload === "string" ? payload.payload : payload,
+                payload
+              )
+            );
             setIsLoading(false);
             setSavingCellCoords(null);
             setDeletingConceptId(null);
             setIsAddingLang(false);
             setIsCreatingConcept(false);
             break;
-          case "libraryListUpdate":
-            console.log("[DictionaryView] Received libraryListUpdate, refetching libraries...");
-            postMessage("getDictionaryLibraries");
+          case "libraryListUpdate": {
+            const libraries = payload.payload ?? payload;
+            console.log("[DictionaryView] Received libraryListUpdate:", libraries);
+            applyLibrariesFromPayload(libraries);
             break;
+          }
+          case "libraryAdded": {
+            const added = payload.payload ?? payload;
+            if (added.libraries) {
+              applyLibrariesFromPayload(added.libraries);
+            }
+            if (added.libraryId && added.libraryId !== activeLibraryId) {
+              setActiveLibraryId(added.libraryId);
+              setIsLoading(true);
+              setError(null);
+              setCurrentConcepts(null);
+              setCurrentLangs([]);
+              setSearchText("");
+              postMessage("saveLastActiveLibraryId", {
+                key: LAST_ACTIVE_LIBRARY_ID_KEY,
+                value: added.libraryId
+              });
+              postMessage("getDictionaryConcepts", { libraryId: added.libraryId });
+              postMessage("getDictionaryLanguages", { libraryId: added.libraryId });
+            }
+            break;
+          }
           case "libraryDataUpdate":
             if (payload && payload.libraryId === activeLibraryId) {
-              console.log(`[DictionaryView handleMessage] Received libraryDataUpdate for active library ${activeLibraryId}. Updating concepts and languages.`);
+              console.log(
+                `[DictionaryView handleMessage] Received libraryDataUpdate for active library ${activeLibraryId}. Updating concepts and languages.`
+              );
               const { concepts, langs } = payload;
               setCurrentConcepts(concepts || {});
               setCurrentLangs(langs || []);
               setIsLoading(false);
             } else {
-              console.log(`[DictionaryView handleMessage] Ignoring libraryDataUpdate for library ${payload?.libraryId}. Active is ${activeLibraryId}.`);
+              console.log(
+                `[DictionaryView handleMessage] Ignoring libraryDataUpdate for library ${payload?.libraryId}. Active is ${activeLibraryId}.`
+              );
             }
             break;
+          case "dictionaryImportResult": {
+            const result = payload.payload ?? payload;
+            if (result.libraryId === activeLibraryId && result.success) {
+              showSuccessNotification(
+                `Import complete: ${result.imported ?? 0} entries, ${result.skipped ?? 0} skipped.`
+              );
+            }
+            break;
+          }
+          case "dictionaryExportData": {
+            const snapshot = payload.payload ?? payload;
+            if (!snapshot?.library) break;
+            const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+              type: "application/json"
+            });
+            const url2 = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url2;
+            link.download = `${snapshot.library.name || "dictionary"}-export.json`;
+            link.click();
+            URL.revokeObjectURL(url2);
+            showSuccessNotification("Dictionary exported.");
+            break;
+          }
           default:
             break;
         }
@@ -82521,16 +82324,32 @@ ${mergedStyleStr}
     }, [activeLibraryId, lastActiveIdLoaded, libraryInfo]);
     (0, import_react123.useEffect)(() => {
       if (lastActiveIdLoaded && libraryInfo.length >= 0) {
-        console.log("[DictionaryView useEffect SelectLogic] Both libraries and lastActiveId are loaded. Calling selectInitialLibrary...");
+        console.log(
+          "[DictionaryView useEffect SelectLogic] Both libraries and lastActiveId are loaded. Calling selectInitialLibrary..."
+        );
         selectInitialLibrary(libraryInfo, lastActiveId);
       } else {
-        console.log("[DictionaryView useEffect SelectLogic] Waiting for data: lastActiveIdLoaded=", lastActiveIdLoaded, "libraryInfo count=", libraryInfo.length);
+        console.log(
+          "[DictionaryView useEffect SelectLogic] Waiting for data: lastActiveIdLoaded=",
+          lastActiveIdLoaded,
+          "libraryInfo count=",
+          libraryInfo.length
+        );
       }
     }, [libraryInfo, lastActiveIdLoaded, lastActiveId]);
     const selectInitialLibrary = (libraries, lastActiveId2) => {
-      console.log("[DictionaryView] selectInitialLibrary called. Libraries count:", libraries.length, "LastActiveID:", lastActiveId2, "Current activeLibraryId:", activeLibraryId);
+      console.log(
+        "[DictionaryView] selectInitialLibrary called. Libraries count:",
+        libraries.length,
+        "LastActiveID:",
+        lastActiveId2,
+        "Current activeLibraryId:",
+        activeLibraryId
+      );
       if (activeLibraryId && libraries.some((lib) => lib.id === activeLibraryId)) {
-        console.log(`[DictionaryView] Active library ${activeLibraryId} already set and valid. Skipping initial selection.`);
+        console.log(
+          `[DictionaryView] Active library ${activeLibraryId} already set and valid. Skipping initial selection.`
+        );
         return;
       }
       let idToSet = null;
@@ -82541,10 +82360,14 @@ ${mergedStyleStr}
         const autoCachedLib = libraries.find((lib) => lib.id === "__auto_cached__");
         if (autoCachedLib) {
           idToSet = autoCachedLib.id;
-          console.log(`[DictionaryView] Setting active library to default (__auto_cached__): ${idToSet}`);
+          console.log(
+            `[DictionaryView] Setting active library to default (__auto_cached__): ${idToSet}`
+          );
         } else if (libraries.length > 0) {
           idToSet = libraries[0].id;
-          console.log(`[DictionaryView] Setting active library to first available: ${idToSet}`);
+          console.log(
+            `[DictionaryView] Setting active library to first available: ${idToSet}`
+          );
         } else {
           console.log("[DictionaryView] No libraries available, clearing active selection.");
           idToSet = null;
@@ -82554,10 +82377,15 @@ ${mergedStyleStr}
         console.log(`[DictionaryView] Setting active library state to: ${idToSet}`);
         setActiveLibraryId(idToSet);
         if (idToSet) {
-          postMessage("saveLastActiveLibraryId", { key: LAST_ACTIVE_LIBRARY_ID_KEY, value: idToSet });
+          postMessage("saveLastActiveLibraryId", {
+            key: LAST_ACTIVE_LIBRARY_ID_KEY,
+            value: idToSet
+          });
         }
       } else {
-        console.log(`[DictionaryView] Determined ID (${idToSet}) is the same as current (${activeLibraryId}). No state change.`);
+        console.log(
+          `[DictionaryView] Determined ID (${idToSet}) is the same as current (${activeLibraryId}). No state change.`
+        );
       }
     };
     const activeLibrary = (0, import_react123.useMemo)(() => {
@@ -82605,7 +82433,18 @@ ${mergedStyleStr}
             const isSaving = savingCellCoords?.conceptUUID === conceptUUID && savingCellCoords?.langCode === langCode;
             const displayText = actualText || "--";
             const isEmptyCell = !actualText;
-            return isSaving ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "22px" }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(spin_default, { size: "small" }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            return isSaving ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "22px"
+                },
+                children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(spin_default, { size: "small" })
+              }
+            ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "div",
               {
                 className: "cell-wrapper",
@@ -82617,7 +82456,11 @@ ${mergedStyleStr}
                     autoFocus: true,
                     defaultValue: actualText || "",
                     onBlur: (e3) => handleSaveEdit(conceptUUID, langCode, e3.target.value),
-                    onPressEnter: (e3) => handleSaveEdit(conceptUUID, langCode, e3.target.value),
+                    onPressEnter: (e3) => handleSaveEdit(
+                      conceptUUID,
+                      langCode,
+                      e3.target.value
+                    ),
                     onKeyDown: (e3) => e3.key === "Escape" && handleCancelEdit(),
                     size: "small"
                   }
@@ -82672,14 +82515,29 @@ ${mergedStyleStr}
         }
       });
       return { dataSource, columns };
-    }, [currentConcepts, currentLangs, debouncedSearchText, editingCell, savingCellCoords, deletingConceptId, activeLibraryId, isLoading, isAddingLang]);
+    }, [
+      currentConcepts,
+      currentLangs,
+      debouncedSearchText,
+      editingCell,
+      savingCellCoords,
+      deletingConceptId,
+      activeLibraryId,
+      isLoading,
+      isAddingLang
+    ]);
     const handleSizeChange = (e3) => {
       const newSize = e3.target.value;
       setCurrentSize(newSize);
       onResizeRequest(newSize);
     };
     const handleLibrarySelect = (libraryId) => {
-      console.log("[DictionaryView] Library selected in sidebar:", libraryId, "Current active:", activeLibraryId);
+      console.log(
+        "[DictionaryView] Library selected in sidebar:",
+        libraryId,
+        "Current active:",
+        activeLibraryId
+      );
       if (libraryId !== activeLibraryId) {
         console.log("[DictionaryView] Resetting states before loading new library data...");
         setActiveLibraryId(libraryId);
@@ -82692,23 +82550,29 @@ ${mergedStyleStr}
         setSelectedNewLang(null);
         setEditingCell(null);
         if (libraryId) {
-          postMessage("saveLastActiveLibraryId", { key: LAST_ACTIVE_LIBRARY_ID_KEY, value: libraryId });
+          postMessage("saveLastActiveLibraryId", {
+            key: LAST_ACTIVE_LIBRARY_ID_KEY,
+            value: libraryId
+          });
         }
         if (libraryId) {
-          console.log(`[DictionaryView] Posting getDictionaryConcepts & Languages with ID: ${libraryId}`);
+          console.log(
+            `[DictionaryView] Posting getDictionaryConcepts & Languages with ID: ${libraryId}`
+          );
           postMessage("getDictionaryConcepts", { libraryId });
           postMessage("getDictionaryLanguages", { libraryId });
         }
       }
     };
     const handleLibrariesUpdateInternal = (updatedLibraries) => {
-      console.log("[DictionaryView] Library list update requested from Sidebar (TODO: Send to code.ts):", updatedLibraries);
       postMessage("updateLibraryList", { libraries: updatedLibraries });
     };
     const handleSaveEdit = async (conceptUUID, langCode, value) => {
       if (!activeLibraryId) return;
       const newValue = value.trim();
-      console.log(`[DictionaryView] Saving edit: ConceptUUID="${conceptUUID}", Lang="${langCode}", Value="${newValue}"`);
+      console.log(
+        `[DictionaryView] Saving edit: ConceptUUID="${conceptUUID}", Lang="${langCode}", Value="${newValue}"`
+      );
       setEditingCell(null);
       const currentValue = currentConcepts?.[conceptUUID]?.[langCode] || "";
       if (newValue === currentValue.trim()) {
@@ -82750,7 +82614,9 @@ ${mergedStyleStr}
     const handleConfirmAddLanguage = async () => {
       if (!activeLibraryId || !selectedNewLang) return;
       const langToAdd = selectedNewLang;
-      console.log(`[DictionaryView] Requesting add language: "${langToAdd}" to library ${activeLibraryId}`);
+      console.log(
+        `[DictionaryView] Requesting add language: "${langToAdd}" to library ${activeLibraryId}`
+      );
       setCustomLangOverlayVisible(false);
       setSelectedNewLang(null);
       setIsAddingLang(true);
@@ -82758,7 +82624,9 @@ ${mergedStyleStr}
     };
     const handleCreateConceptClick = () => {
       if (!activeLibraryId) return;
-      console.log(`[DictionaryView] Requesting create empty concept in library ${activeLibraryId}`);
+      console.log(
+        `[DictionaryView] Requesting create empty concept in library ${activeLibraryId}`
+      );
       setIsCreatingConcept(true);
       postMessage("addOrUpdateConcept", {
         libraryId: activeLibraryId,
@@ -82771,11 +82639,88 @@ ${mergedStyleStr}
     };
     const handleDeleteConcept = (conceptUUID) => {
       if (!activeLibraryId) return;
-      console.log(`[DictionaryView] Requesting delete for concept: "${conceptUUID}" in library ${activeLibraryId}`);
+      console.log(
+        `[DictionaryView] Requesting delete for concept: "${conceptUUID}" in library ${activeLibraryId}`
+      );
       setDeletingConceptId(conceptUUID);
-      postMessage("deleteDictionaryConcept", { libraryId: activeLibraryId, conceptUUID });
+      postMessage("deleteDictionaryConcept", {
+        libraryId: activeLibraryId,
+        conceptUUID
+      });
     };
-    console.log(`[DictionaryView Render] isLoading: ${isLoading}, activeLibraryId: ${activeLibraryId}, concepts: ${currentConcepts ? Object.keys(currentConcepts).length : "null"}`);
+    const handleExportLibrary = () => {
+      if (!activeLibraryId) return;
+      postMessage("exportDictionary", { libraryId: activeLibraryId });
+    };
+    const handleImportClick = () => {
+      importFileInputRef.current?.click();
+    };
+    const handleImportFile = (event) => {
+      const file = event.target.files?.[0];
+      if (!file || !activeLibraryId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          postMessage("importDictionary", { libraryId: activeLibraryId, data });
+        } catch {
+          setError("Invalid JSON file.");
+        }
+        if (importFileInputRef.current) importFileInputRef.current.value = "";
+      };
+      reader.readAsText(file);
+    };
+    const renderImportExportButtons = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "input",
+        {
+          ref: importFileInputRef,
+          type: "file",
+          accept: ".json,application/json",
+          style: { display: "none" },
+          onChange: handleImportFile
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(tooltip_default, { title: "Export library as JSON", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        button_default2,
+        {
+          icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(DownloadOutlined_default2, {}),
+          onClick: handleExportLibrary,
+          disabled: !activeLibraryId,
+          size: "small",
+          children: "Export"
+        }
+      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(tooltip_default, { title: "Import entries from JSON (merges into current library)", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        button_default2,
+        {
+          icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(UploadOutlined_default2, {}),
+          onClick: handleImportClick,
+          disabled: !activeLibraryId,
+          size: "small",
+          children: "Import"
+        }
+      ) })
+    ] });
+    const renderHeaderToolbar = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(HeaderToolbar, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        SearchInput,
+        {
+          $sizePreset: currentSize,
+          size: "small",
+          placeholder: "Search...",
+          prefix: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SearchOutlined_default3, {}),
+          value: searchText,
+          onChange: (e3) => setSearchText(e3.target.value),
+          allowClear: true,
+          disabled: !activeLibraryId
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(space_default, { size: 4, style: { flexShrink: 0 }, children: renderImportExportButtons() })
+    ] });
+    console.log(
+      `[DictionaryView Render] isLoading: ${isLoading}, activeLibraryId: ${activeLibraryId}, concepts: ${currentConcepts ? Object.keys(currentConcepts).length : "null"}`
+    );
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Global, { styles: scrollbarStyles }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Global, { styles: cellEditInputStyles }),
@@ -82832,8 +82777,9 @@ ${mergedStyleStr}
                     "aria-label": "Back to translator"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(typography_default.Title, { level: 5, style: { margin: 0 }, children: activeLibrary ? activeLibrary.name : "Translation Dictionary" })
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(typography_default.Title, { level: 5, style: { margin: 0 }, ellipsis: true, children: activeLibrary ? activeLibrary.name : "Translation Dictionary" })
               ] }),
+              renderHeaderToolbar(),
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(space_default, { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
                 SizeSelectorRadioGroup,
                 {
@@ -82847,79 +82793,102 @@ ${mergedStyleStr}
                 }
               ) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(ToolbarContainer, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                SearchInput,
-                {
-                  placeholder: "Search concepts or translations...",
-                  prefix: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SearchOutlined_default3, {}),
-                  value: searchText,
-                  onChange: (e3) => setSearchText(e3.target.value),
-                  allowClear: true,
-                  disabled: !activeLibraryId,
-                  style: { minWidth: 200 }
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { marginLeft: "auto" } })
-            ] }),
+            isTranslating && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              alert_default,
+              {
+                type: "info",
+                showIcon: true,
+                message: "Translation in progress",
+                description: "Switch back to the translator tab to see progress or cancel.",
+                style: { marginBottom: 8 }
+              }
+            ),
             error ? (
               // Сначала обрабатываем ошибку
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(alert_default, { message: "Error", description: error, type: "error", showIcon: true })
             ) : !activeLibraryId ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(PlaceholderText, { children: "Select or create a library to view entries." }) : (
               // Если есть библиотека и нет ошибки, показываем область таблицы
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { position: "relative", flexGrow: 1, display: "flex", flexDirection: "column" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: {
-                  flexGrow: 1,
-                  opacity: tableVisible ? 1 : 0,
-                  visibility: tableVisible ? "visible" : "hidden",
-                  filter: showLoader ? "blur(1px)" : "none",
-                  transition: "filter 0.3s ease, opacity 0.3s ease-in-out, visibility 0.3s ease-in-out"
-                }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                  table_default,
-                  {
-                    className: "dictionary-table",
-                    columns: tableDataSourceAndColumns.columns,
-                    dataSource: tableDataSourceAndColumns.dataSource,
-                    rowKey: "conceptUUID",
-                    pagination: false,
-                    scroll: { y: `calc(100vh - ${currentSize === "medium" ? 170 : 170}px)`, x: "max-content" },
-                    size: "small",
-                    bordered: true,
-                    locale: { emptyText: "No concepts found in this library" }
-                  }
-                ) }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                  button_default2,
-                  {
-                    style: {
-                      marginTop: "12px",
-                      alignSelf: "flex-start",
-                      opacity: tableVisible ? 1 : 0,
-                      transition: "opacity 0.3s ease-in-out"
-                    },
-                    type: "dashed",
-                    icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(PlusOutlined_default2, { style: { fontSize: "12px" } }),
-                    onClick: handleCreateConceptClick,
-                    disabled: isCreatingConcept || currentLangs.length === 0,
-                    loading: isCreatingConcept,
-                    children: "Create Concept"
-                  }
-                ),
-                showLoader && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: {
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  zIndex: 10,
-                  background: "rgba(255, 255, 255, 0.5)",
-                  backdropFilter: "blur(2px)",
-                  transition: "opacity 0.4s ease-in-out"
-                }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(spin_default, { size: "large" }) })
-              ] })
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                "div",
+                {
+                  ref: tableWrapperRef,
+                  className: "dictionary-table-root",
+                  style: {
+                    position: "relative",
+                    flexGrow: 1,
+                    display: "flex",
+                    flexDirection: "column"
+                  },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      "div",
+                      {
+                        style: {
+                          flexGrow: 1,
+                          opacity: tableVisible ? 1 : 0,
+                          visibility: tableVisible ? "visible" : "hidden",
+                          filter: showLoader ? "blur(1px)" : "none",
+                          transition: "filter 0.3s ease, opacity 0.3s ease-in-out, visibility 0.3s ease-in-out"
+                        },
+                        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                          table_default,
+                          {
+                            className: "dictionary-table",
+                            columns: tableDataSourceAndColumns.columns,
+                            dataSource: tableDataSourceAndColumns.dataSource,
+                            rowKey: "conceptUUID",
+                            pagination: false,
+                            scroll: {
+                              y: `calc(100vh - ${currentSize === "medium" ? 170 : 170}px)`,
+                              x: "max-content"
+                            },
+                            size: "small",
+                            bordered: true,
+                            locale: { emptyText: "No concepts found in this library" }
+                          }
+                        )
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      button_default2,
+                      {
+                        style: {
+                          marginTop: "12px",
+                          alignSelf: "flex-start",
+                          opacity: tableVisible ? 1 : 0,
+                          transition: "opacity 0.3s ease-in-out"
+                        },
+                        type: "dashed",
+                        icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(PlusOutlined_default2, { style: { fontSize: "12px" } }),
+                        onClick: handleCreateConceptClick,
+                        disabled: isCreatingConcept || currentLangs.length === 0,
+                        loading: isCreatingConcept,
+                        children: "Create Concept"
+                      }
+                    ),
+                    showLoader && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      "div",
+                      {
+                        style: {
+                          position: "absolute",
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          zIndex: 10,
+                          background: "rgba(255, 255, 255, 0.5)",
+                          backdropFilter: "blur(2px)",
+                          transition: "opacity 0.4s ease-in-out"
+                        },
+                        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(spin_default, { size: "large" })
+                      }
+                    )
+                  ]
+                }
+              )
             ),
             customLangOverlayVisible && customLangOverlayPosition && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
               CustomLangOverlay,
@@ -82943,10 +82912,30 @@ ${mergedStyleStr}
                       value: selectedNewLang,
                       onChange: setSelectedNewLang,
                       filterOption: (input, option) => (option?.label ?? "").toLowerCase().includes(input.toLowerCase()) || (option?.value ?? "").toLowerCase().includes(input.toLowerCase()),
-                      optionRender: (option) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: option.data.label }),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(tag_default, { style: { padding: "0 3px", fontSize: "9px", lineHeight: "16px" }, children: option.data.value.toUpperCase() })
-                      ] }),
+                      optionRender: (option) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                        "div",
+                        {
+                          style: {
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center"
+                          },
+                          children: [
+                            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: option.data.label }),
+                            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                              tag_default,
+                              {
+                                style: {
+                                  padding: "0 3px",
+                                  fontSize: "9px",
+                                  lineHeight: "16px"
+                                },
+                                children: option.data.value.toUpperCase()
+                              }
+                            )
+                          ]
+                        }
+                      ),
                       options: languageOptions.filter((opt) => !currentLangs.includes(opt.code)).map((opt) => ({ label: opt.name, value: opt.code }))
                     },
                     customLangOverlayVisible ? "open" : "closed"
@@ -82974,121 +82963,107 @@ ${mergedStyleStr}
 
   // src/ui.tsx
   var import_jsx_runtime5 = __toESM(require_jsx_runtime());
-  var languageOptions = [
-    { name: "English", code: "en" },
-    { name: "Russian", code: "ru" },
-    { name: "Estonian", code: "et" },
-    { name: "German", code: "de" },
-    { name: "French", code: "fr" },
-    { name: "Spanish", code: "es" },
-    { name: "Italian", code: "it" },
-    { name: "Portuguese", code: "pt" },
-    { name: "Japanese", code: "ja" },
-    { name: "Kazakh", code: "kk" },
-    { name: "Korean", code: "ko" },
-    { name: "Chinese (Simp)", code: "zh-CN" },
-    { name: "Polish", code: "pl" },
-    { name: "Turkish", code: "tr" },
-    { name: "Ukrainian", code: "uk" }
-    // Добавьте другие языки по мере необходимости
-  ];
+  var LAST_ACTIVE_LIBRARY_ID_KEY2 = "lastActiveDictionaryLibraryId";
+  function resolveTargetLibraryIdForPayload(selected) {
+    return selected === NO_LIBRARY_SAVE_ID ? void 0 : selected;
+  }
   var globalStyles = css`
-  body {
-    margin: 0;
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  * {
-    box-sizing: border-box;
-  }
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    * {
+        box-sizing: border-box;
+    }
 `;
   var scrollbarStyles2 = css`
-  /* Стиль самого скроллбара */
-  ::-webkit-scrollbar {
-    width: 8px; /* Ширина */
-    height: 8px; /* Высота для горизонтального скролла */
-  }
+    /* Стиль самого скроллбара */
+    ::-webkit-scrollbar {
+        width: 8px; /* Ширина */
+        height: 8px; /* Высота для горизонтального скролла */
+    }
 
-  /* Стиль трека (фона) скроллбара */
-  ::-webkit-scrollbar-track {
-    background: transparent; /* Прозрачный фон */
-  }
+    /* Стиль трека (фона) скроллбара */
+    ::-webkit-scrollbar-track {
+        background: transparent; /* Прозрачный фон */
+    }
 
-  /* Стиль ползунка скроллбара */
-  ::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2); /* Полупрозрачный темный цвет по умолчанию */
-    border-radius: 4px; /* Скругление углов */
-    transition: background-color 0.2s ease-in-out; /* Плавный переход цвета */
-  }
+    /* Стиль ползунка скроллбара */
+    ::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.2); /* Полупрозрачный темный цвет по умолчанию */
+        border-radius: 4px; /* Скругление углов */
+        transition: background-color 0.2s ease-in-out; /* Плавный переход цвета */
+    }
 
-  /* Стиль ползунка при наведении */
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(0, 0, 0, 0.4); /* Чуть темнее при наведении */
-  }
+    /* Стиль ползунка при наведении */
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0, 0, 0, 0.4); /* Чуть темнее при наведении */
+    }
 
-  /* Стиль ползунка, когда он должен быть виден (класс на родительском элементе) */
-  .scrollbar-visible ::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.45); /* Непрозрачный (или почти) при активности */
-  }
-  /* Можно добавить :hover для видимого состояния, если нужно */
-  /*
+    /* Стиль ползунка, когда он должен быть виден (класс на родительском элементе) */
+    .scrollbar-visible ::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.45); /* Непрозрачный (или почти) при активности */
+    }
+    /* Можно добавить :hover для видимого состояния, если нужно */
+    /*
   .scrollbar-visible ::-webkit-scrollbar-thumb:hover {
       background-color: rgba(0, 0, 0, 0.6);
   }
   */
 `;
   var Container = newStyled.div`
-  padding: 16px;
-  font-size: 10px;
-  color: #1f1f1f;
+    padding: 16px;
+    font-size: 10px;
+    color: #1f1f1f;
 `;
   var Label = newStyled.label`
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #555;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #555;
 `;
   var NodeList2 = newStyled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 5px 0 16px 0; // Увеличил отступ снизу
-  max-height: 60px; // Ограничим высоту
-  overflow-y: auto;
-  font-size: 10px;
-  border: 1px solid #eee;
-  border-radius: 3px;
-  background-color: #f9f9f9; // Немного выделим фон
-  /* Добавляем overflow для явного показа скроллбара */
-  overflow: auto;
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 16px 0; // Увеличил отступ снизу
+    max-height: 60px; // Ограничим высоту
+    overflow-y: auto;
+    font-size: 10px;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    background-color: #f9f9f9; // Немного выделим фон
+    /* Добавляем overflow для явного показа скроллбара */
+    overflow: auto;
 `;
   var NodeListItem = newStyled.li`
-  padding: 4px 8px;
-  border-bottom: 1px solid #eee;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  &:last-child {
-    border-bottom: none;
-  }
+    padding: 4px 8px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &:last-child {
+        border-bottom: none;
+    }
 `;
   var NodeName = newStyled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 130px; // Ограничим ширину имени
-  display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 130px; // Ограничим ширину имени
+    display: inline-block;
 `;
   var LangTag = newStyled.span`
-  background-color: #e0e0e0;
-  color: #555;
-  padding: 1px 4px;
-  border-radius: 3px;
-  font-size: 10px;
-  font-weight: bold;
+    background-color: #e0e0e0;
+    color: #555;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
 `;
   var TranslationViewContainer = newStyled.div`
-  /* Можно добавить стили, если нужно будет отличать его */
+    /* Можно добавить стили, если нужно будет отличать его */
 `;
   var customTheme = {
     components: {
@@ -83111,9 +83086,9 @@ ${mergedStyleStr}
   var LanguageSelectorsGrid = newStyled.div`
     display: grid;
     grid-template-areas:
-        "target-lang target-lang" // <<< Теперь целевой занимает всю ширину?
-        "lib-select lib-select"
-        "swap-btn swap-btn"; // Кнопка Swap пока не используется
+        'target-lang target-lang' // <<< Теперь целевой занимает всю ширину?
+        'lib-select lib-select'
+        'swap-btn swap-btn'; // Кнопка Swap пока не используется
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-bottom: 16px;
@@ -83133,114 +83108,141 @@ ${mergedStyleStr}
     const [selectionMode, setSelectionMode] = (0, import_react125.useState)("none");
     const [selectedNodes, setSelectedNodes] = (0, import_react125.useState)([]);
     const [invalidReason, setInvalidReason] = (0, import_react125.useState)(null);
-    const [activeApiChoice, setActiveApiChoice] = (0, import_react125.useState)("google");
+    const [selectedApiChoice, setSelectedApiChoice] = (0, import_react125.useState)("google");
+    const [azureKey, setAzureKey] = (0, import_react125.useState)("");
+    const [azureRegion, setAzureRegion] = (0, import_react125.useState)("");
+    const [azureKeyMasked, setAzureKeyMasked] = (0, import_react125.useState)("");
+    const [azureConfigured, setAzureConfigured] = (0, import_react125.useState)(false);
+    const [libreApiKey, setLibreApiKey] = (0, import_react125.useState)("");
+    const [libreBaseUrl, setLibreBaseUrl] = (0, import_react125.useState)(DEFAULT_LIBRE_BASE_URL);
+    const [libreKeyMasked, setLibreKeyMasked] = (0, import_react125.useState)("");
+    const [libreConfigured, setLibreConfigured] = (0, import_react125.useState)(false);
+    const [myMemoryEmail, setMyMemoryEmail] = (0, import_react125.useState)("");
+    const [storageWarn, setStorageWarn] = (0, import_react125.useState)(false);
     const [currentView, setCurrentView] = (0, import_react125.useState)("translate");
     const [selectableLibraries, setSelectableLibraries] = (0, import_react125.useState)([]);
-    const [selectedTargetLibraryId, setSelectedTargetLibraryId] = (0, import_react125.useState)(null);
+    const [selectedTargetLibraryId, setSelectedTargetLibraryId] = (0, import_react125.useState)(NO_LIBRARY_SAVE_ID);
     const [loadedSavedLibraryId, setLoadedSavedLibraryId] = (0, import_react125.useState)(false);
     const nodeListRef = (0, import_react125.useRef)(null);
     const nodeListScrollTimeoutRef = (0, import_react125.useRef)(null);
-    const postMessage2 = (0, import_react125.useCallback)((type5, payload) => {
-      parent.postMessage({ pluginMessage: { type: type5, ...payload } }, "*");
+    const postMessage2 = (0, import_react125.useCallback)((type5, fields) => {
+      postMessageLegacy(type5, fields);
     }, []);
     (0, import_react125.useEffect)(() => {
       const handleMessage = (event) => {
         const { type: type5, payload, ...rest } = event.data.pluginMessage || {};
-        console.log("[UI] Received message:", type5, payload, rest);
-        if (currentView === "translate") {
-          const messagePayload = payload;
-          switch (type5) {
-            case "updateState":
-              console.log(`[UI updateState] Received mode: ${messagePayload.mode}, API: ${messagePayload.apiChoice}`, messagePayload);
-              setActiveApiChoice(messagePayload.apiChoice || "google");
-              setSelectionMode(messagePayload.mode);
-              setSelectedNodes(messagePayload.nodes || []);
-              setInvalidReason(messagePayload.reason || null);
-              const newTargetLangCode = messagePayload.targetLang || "en";
-              setSelectedTargetLang(newTargetLangCode);
-              setSelectedSourceLang("auto");
-              setIsLoading(false);
+        const messagePayload = payload;
+        switch (type5) {
+          case "progressUpdate":
+            setProgress(messagePayload);
+            setError(null);
+            setIsLoading(true);
+            return;
+          case "multiProgressUpdate":
+            setMultiProgressInfo(messagePayload);
+            setError(null);
+            setIsLoading(true);
+            setProgress(null);
+            return;
+          case "translationError":
+            setError(extractErrorMessage(messagePayload, rest));
+            setIsLoading(false);
+            setProgress(null);
+            setMultiProgressInfo(null);
+            return;
+          case "translationComplete":
+            setIsLoading(false);
+            setProgress(null);
+            setMultiProgressInfo(null);
+            setError(null);
+            return;
+          case "azureCredentialsResponse":
+            setAzureRegion(messagePayload?.region || "");
+            setAzureKeyMasked(messagePayload?.keyMasked || "");
+            setAzureConfigured(!!messagePayload?.configured);
+            return;
+          case "libreCredentialsResponse":
+            setLibreBaseUrl(messagePayload?.baseUrl || DEFAULT_LIBRE_BASE_URL);
+            setLibreKeyMasked(messagePayload?.keyMasked || "");
+            setLibreConfigured(!!messagePayload?.configured);
+            return;
+          case "appSettingsResponse":
+            if (typeof messagePayload?.useLiveRates === "boolean") {
+              setUseLiveRates(messagePayload.useLiveRates);
+            }
+            if (messagePayload?.storageWarn) {
+              setStorageWarn(true);
+            }
+            return;
+          case "myMemoryEmailResponse":
+            setMyMemoryEmail(messagePayload?.email || "");
+            return;
+        }
+        if (currentView !== "translate") return;
+        switch (type5) {
+          case "updateState":
+            setSelectedApiChoice(
+              messagePayload.apiChoice || "google"
+            );
+            setSelectionMode(messagePayload.mode);
+            setSelectedNodes(messagePayload.nodes || []);
+            setInvalidReason(messagePayload.reason || null);
+            setSelectedTargetLang(messagePayload.targetLang || "en");
+            setSelectedSourceLang("auto");
+            if (!isLoading) {
               setError(null);
               setProgress(null);
               setMultiProgressInfo(null);
-              break;
-            case "progressUpdate":
-              console.log(`[UI progressUpdate] Received:`, messagePayload);
-              setProgress(messagePayload);
-              setError(null);
-              setIsLoading(true);
-              break;
-            case "multiProgressUpdate":
-              console.log(`[UI multiProgressUpdate] Received:`, messagePayload);
-              setMultiProgressInfo(messagePayload);
-              setError(null);
-              setIsLoading(true);
-              setProgress(null);
-              break;
-            case "translationError":
-              console.log(`[UI translationError] Received:`, messagePayload);
-              setError(messagePayload || "An unknown error occurred.");
-              setIsLoading(false);
-              setProgress(null);
-              setMultiProgressInfo(null);
-              break;
-            case "translationComplete":
-              console.log(`[UI translationComplete] Received`);
-              setIsLoading(false);
-              setProgress(null);
-              setMultiProgressInfo(null);
-              setError(null);
-              break;
-            case "libraryListSimpleUpdate":
-              const libs = messagePayload || [];
-              setSelectableLibraries(libs);
-              if (!loadedSavedLibraryId && Array.isArray(messagePayload) && messagePayload.length > 0 && selectedTargetLibraryId) {
-                const exists = messagePayload.some((lib) => lib.id === selectedTargetLibraryId);
-                if (!exists) {
-                  console.log(`[UI] Saved library ID ${selectedTargetLibraryId} not found in updated list. Resetting selection.`);
-                  setSelectedTargetLibraryId(null);
-                }
-              }
-              break;
-            case "setLastSelectedLibrary":
-              const lastSelectedLibId = messagePayload;
-              console.log(`[UI] Received last selected library ID: ${lastSelectedLibId}`);
-              if (!loadedSavedLibraryId && lastSelectedLibId) {
-                const libraryExists = selectableLibraries.some((lib) => lib.id === lastSelectedLibId);
-                if (libraryExists) {
-                  setSelectedTargetLibraryId(lastSelectedLibId);
-                  console.log(`[UI] Setting last selected library ID from storage: ${lastSelectedLibId}`);
-                } else {
-                  setSelectedTargetLibraryId(lastSelectedLibId);
-                  console.log(`[UI] Setting potential last selected library ID (will verify on list update): ${lastSelectedLibId}`);
-                }
-              }
-              setLoadedSavedLibraryId(true);
-              break;
-            case "dictionaryError":
-              showErrorNotification(messagePayload || "Dictionary operation failed");
-              break;
-            default:
-              console.log(`[UI Main View] Ignoring message type: ${type5}`);
-              break;
+            }
+            break;
+          case "libraryListSimpleUpdate": {
+            const libs = messagePayload || [];
+            setSelectableLibraries(libs);
+            if (!loadedSavedLibraryId && selectedTargetLibraryId !== NO_LIBRARY_SAVE_ID) {
+              const exists = libs.some((lib) => lib.id === selectedTargetLibraryId);
+              if (!exists) setSelectedTargetLibraryId(NO_LIBRARY_SAVE_ID);
+            }
+            break;
           }
-        } else {
-          console.log(`[UI Main Listener] Ignoring message type '${type5}' because current view is '${currentView}'.`);
+          case "setLastSelectedLibrary": {
+            const lastSelectedLibId = messagePayload;
+            if (!loadedSavedLibraryId && lastSelectedLibId) {
+              setSelectedTargetLibraryId(lastSelectedLibId);
+            }
+            setLoadedSavedLibraryId(true);
+            break;
+          }
+          case "dictionaryError":
+            showErrorNotification(extractErrorMessage(messagePayload, rest));
+            break;
+          case "lastActiveLibraryIdResponse": {
+            const savedLibraryId = typeof rest.value === "string" ? rest.value : null;
+            if (!loadedSavedLibraryId) {
+              setSelectedTargetLibraryId(
+                savedLibraryId && savedLibraryId !== NO_LIBRARY_SAVE_ID ? savedLibraryId : NO_LIBRARY_SAVE_ID
+              );
+            }
+            setLoadedSavedLibraryId(true);
+            break;
+          }
+          default:
+            break;
         }
       };
       window.addEventListener("message", handleMessage);
       return () => {
         window.removeEventListener("message", handleMessage);
       };
-    }, [currentView, loadedSavedLibraryId, selectedTargetLibraryId, selectableLibraries]);
+    }, [currentView, loadedSavedLibraryId, selectedTargetLibraryId, isLoading]);
     (0, import_react125.useEffect)(() => {
       console.log("[UI] Component mounted, sending uiReady.");
       postMessage2("uiReady");
     }, [postMessage2]);
     (0, import_react125.useEffect)(() => {
-      console.log("[UI] Requesting simple library list AND last selected library ID.");
+      console.log("[UI] Requesting simple library list and last active library ID.");
       postMessage2("getLibraryListSimple");
-    }, []);
+      postMessage2("getLastActiveLibraryId", { key: LAST_ACTIVE_LIBRARY_ID_KEY2 });
+    }, [postMessage2]);
     (0, import_react125.useEffect)(() => {
       const nodeList = nodeListRef.current;
       if (!nodeList) return;
@@ -83280,6 +83282,11 @@ ${mergedStyleStr}
         nodeList.removeEventListener("mouseleave", handleMouseLeave);
       };
     }, []);
+    const handleApiChoiceSelect = (value) => {
+      const api = value;
+      setSelectedApiChoice(api);
+      postMessage2("saveTranslationApi", { apiChoice: api });
+    };
     const handleTargetLanguageSelect = (value) => {
       setSelectedTargetLang(value);
       postMessage2("saveLastLanguage", { payload: value });
@@ -83287,11 +83294,53 @@ ${mergedStyleStr}
     const handleSourceLanguageSelect = (value) => {
       setSelectedSourceLang(value);
     };
+    const handleSaveMyMemorySettings = () => {
+      postMessage2("saveMyMemoryEmail", { email: myMemoryEmail.trim() });
+    };
+    const libreOriginNeedsManifest = selectedApiChoice === "libre" && libreBaseUrl.trim() && !isLikelyAllowedLibreOrigin(libreBaseUrl);
+    const handleSaveLibreSettings = () => {
+      postMessage2("saveLibreCredentials", {
+        apiKey: libreApiKey.trim(),
+        baseUrl: libreBaseUrl.trim() || DEFAULT_LIBRE_BASE_URL
+      });
+      setLibreApiKey("");
+    };
+    const handleSaveAzureSettings = () => {
+      if (!azureKey.trim() || !azureRegion.trim()) {
+        setError("Enter both Azure API key and region.");
+        return;
+      }
+      postMessage2("saveAzureCredentials", { key: azureKey.trim(), region: azureRegion.trim() });
+      setAzureKey("");
+    };
+    const handleCancelTranslation = () => {
+      postMessage2("cancelTranslation");
+    };
     const handleTranslate = () => {
       setIsLoading(true);
       setError(null);
       setProgress(null);
       setMultiProgressInfo(null);
+      if (selectedApiChoice === "azure") {
+        if (azureKey.trim() && azureRegion.trim()) {
+          postMessage2("saveAzureCredentials", {
+            key: azureKey.trim(),
+            region: azureRegion.trim()
+          });
+          setAzureKey("");
+        } else if (!azureConfigured) {
+          setError("Configure Azure API key and region (free F0 tier: 2M chars/month).");
+          setIsLoading(false);
+          return;
+        }
+      }
+      if (selectedApiChoice === "libre" && libreApiKey.trim()) {
+        postMessage2("saveLibreCredentials", {
+          apiKey: libreApiKey.trim(),
+          baseUrl: libreBaseUrl.trim() || DEFAULT_LIBRE_BASE_URL
+        });
+        setLibreApiKey("");
+      }
       if (selectionMode === "single" && selectedNodes.length > 0) {
         const nodeInfo = selectedNodes[0];
         const payload = {
@@ -83299,29 +83348,56 @@ ${mergedStyleStr}
           targetLang: selectedTargetLang,
           sourceLang: selectedSourceLang
         };
-        if (activeApiChoice === "mymemory") {
+        if (selectedApiChoice === "mymemory") {
           if (selectedSourceLang === "auto") {
-            setError("MyMemory API requires a specific source language. Please select one.");
+            setError(
+              "MyMemory API requires a specific source language. Please select one."
+            );
             setIsLoading(false);
             return;
           }
           payload.sourceLang = selectedSourceLang;
         }
         console.log(`[UI] Sending translateSingle for node: ${nodeInfo.name}`);
-        payload.targetLibraryId = selectedTargetLibraryId !== null ? selectedTargetLibraryId : void 0;
+        payload.targetLibraryId = resolveTargetLibraryIdForPayload(selectedTargetLibraryId);
         payload.useLiveRates = useLiveRates;
+        payload.apiChoice = selectedApiChoice;
         postMessage2("translateSingle", { payload });
+      } else if (selectionMode === "batch" && selectedNodes.length > 0) {
+        const payload = {
+          nodes: selectedNodes,
+          targetLang: selectedTargetLang
+        };
+        if (selectedApiChoice === "mymemory") {
+          if (selectedSourceLang === "auto") {
+            setError(
+              "MyMemory API requires a specific source language. Please select one."
+            );
+            setIsLoading(false);
+            return;
+          }
+          payload.sourceLang = selectedSourceLang;
+        }
+        payload.targetLibraryId = resolveTargetLibraryIdForPayload(selectedTargetLibraryId);
+        payload.useLiveRates = useLiveRates;
+        payload.apiChoice = selectedApiChoice;
+        postMessage2("translateBatch", { payload });
       } else if (selectionMode === "multi" && selectedNodes.length > 0) {
         const payload = {
           nodes: selectedNodes,
           targetLang: selectedTargetLang
         };
         console.log(`[UI] Sending translateMulti for ${selectedNodes.length} nodes.`);
-        payload.targetLibraryId = selectedTargetLibraryId !== null ? selectedTargetLibraryId : void 0;
+        payload.targetLibraryId = resolveTargetLibraryIdForPayload(selectedTargetLibraryId);
         payload.useLiveRates = useLiveRates;
+        payload.apiChoice = selectedApiChoice;
         postMessage2("translateMulti", { payload });
       } else {
-        console.error("[UI] handleTranslate called in unexpected state:", selectionMode, selectedNodes);
+        console.error(
+          "[UI] handleTranslate called in unexpected state:",
+          selectionMode,
+          selectedNodes
+        );
         setError("Cannot translate in the current state.");
         setIsLoading(false);
       }
@@ -83352,14 +83428,16 @@ ${mergedStyleStr}
       }
       postMessage2("resizeUI", { payload: newSize });
     };
-    const canTranslate = selectionMode === "single" || selectionMode === "multi";
-    const showSourceLanguageSelector = activeApiChoice === "mymemory" && selectionMode === "single";
+    const canTranslate = selectionMode === "single" || selectionMode === "multi" || selectionMode === "batch";
+    const showSourceLanguageSelector = (selectedApiChoice === "mymemory" || selectedApiChoice === "azure") && (selectionMode === "single" || selectionMode === "batch");
     let buttonText = "Translate";
-    if (selectionMode === "multi") buttonText = "Translate All";
+    if (selectionMode === "multi" || selectionMode === "batch") buttonText = "Translate All";
     let progressPercent = 0;
     if (isLoading) {
       if (multiProgressInfo && multiProgressInfo.mainTotal > 0) {
-        const percent = Math.round(multiProgressInfo.mainProcessed / multiProgressInfo.mainTotal * 100);
+        const percent = Math.round(
+          multiProgressInfo.mainProcessed / multiProgressInfo.mainTotal * 100
+        );
         progressPercent = percent;
         if (multiProgressInfo.currentNodeName && multiProgressInfo.mainProcessed < multiProgressInfo.mainTotal) {
           buttonText = `Item ${multiProgressInfo.mainProcessed + 1}/${multiProgressInfo.mainTotal}: ${multiProgressInfo.currentNodeName.substring(0, 10)}...`;
@@ -83376,13 +83454,35 @@ ${mergedStyleStr}
         buttonText = "Translating...";
       }
     }
-    console.log(`[UI Render] Current selectionMode: ${selectionMode}`);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Global, { styles: [globalStyles, scrollbarStyles2] }),
       currentView === "translate" ? (
         // <<< Оборачиваем существующий UI перевода >>>
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TranslationViewContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Container, { children: [
           " ",
+          storageWarn && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            alert_default,
+            {
+              type: "warning",
+              showIcon: true,
+              closable: true,
+              message: "Dictionary storage almost full",
+              description: "Figma storage limit is ~1 MB. Export and trim large libraries to avoid data loss.",
+              style: { marginBottom: "12px" },
+              onClose: () => setStorageWarn(false)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            alert_default,
+            {
+              type: "info",
+              showIcon: true,
+              closable: true,
+              message: "Privacy",
+              description: "Selected text is sent to the chosen translation service. Azure and self-hosted LibreTranslate offer better privacy.",
+              style: { marginBottom: "12px" }
+            }
+          ),
           (selectionMode === "invalid" || selectionMode === "none") && invalidReason && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             alert_default,
             {
@@ -83392,8 +83492,194 @@ ${mergedStyleStr}
               style: { marginBottom: "16px" }
             }
           ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: "16px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "api-select", children: "Translation API:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              AntdLanguageDropdown,
+              {
+                id: "api-select",
+                label: "Translation API",
+                options: apiOptions,
+                value: selectedApiChoice,
+                onChange: handleApiChoiceSelect,
+                disabled: isLoading,
+                placeholder: "Select API"
+              }
+            )
+          ] }),
+          selectedApiChoice === "libre" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "div",
+            {
+              style: {
+                marginBottom: "12px",
+                padding: "8px",
+                border: "1px solid #eee",
+                borderRadius: 4
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "LibreTranslate settings" }),
+                !libreConfigured && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  alert_default,
+                  {
+                    type: "warning",
+                    showIcon: true,
+                    message: "API key recommended",
+                    description: "Public servers often require a free key from portal.libretranslate.com (100k chars/month). Without it you may see rate-limit errors.",
+                    style: { marginBottom: 8, fontSize: 10 }
+                  }
+                ),
+                libreConfigured && libreKeyMasked && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { fontSize: 10, color: "#666", marginBottom: 6 }, children: [
+                  "Key saved: ",
+                  libreKeyMasked
+                ] }),
+                libreOriginNeedsManifest && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  alert_default,
+                  {
+                    type: "warning",
+                    showIcon: true,
+                    message: "Custom server URL",
+                    description: "Add your host to libre-domains.local and run bun run build so manifest.json allows network access.",
+                    style: { marginBottom: 8, fontSize: 10 }
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 6 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "libre-url", children: "Server URL" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    input_default,
+                    {
+                      id: "libre-url",
+                      size: "small",
+                      placeholder: DEFAULT_LIBRE_BASE_URL,
+                      value: libreBaseUrl,
+                      onChange: (e3) => setLibreBaseUrl(e3.target.value),
+                      disabled: isLoading
+                    }
+                  )
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 6 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "libre-key", children: "API key (optional on self-hosted)" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    input_default.Password,
+                    {
+                      id: "libre-key",
+                      size: "small",
+                      placeholder: "From portal.libretranslate.com",
+                      value: libreApiKey,
+                      onChange: (e3) => setLibreApiKey(e3.target.value),
+                      disabled: isLoading
+                    }
+                  )
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  button_default2,
+                  {
+                    size: "small",
+                    onClick: handleSaveLibreSettings,
+                    disabled: isLoading,
+                    children: "Save LibreTranslate settings"
+                  }
+                )
+              ]
+            }
+          ),
+          selectedApiChoice === "azure" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "div",
+            {
+              style: {
+                marginBottom: "12px",
+                padding: "8px",
+                border: "1px solid #eee",
+                borderRadius: 4
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "Azure Translator (F0 free: 2M chars/month)" }),
+                azureConfigured && azureKeyMasked && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { fontSize: 10, color: "#666", marginBottom: 6 }, children: [
+                  "Key saved: ",
+                  azureKeyMasked
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 6 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "azure-region", children: "Region" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    input_default,
+                    {
+                      id: "azure-region",
+                      size: "small",
+                      placeholder: "e.g. westeurope",
+                      value: azureRegion,
+                      onChange: (e3) => setAzureRegion(e3.target.value),
+                      disabled: isLoading
+                    }
+                  )
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 6 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "azure-key", children: "Subscription key" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    input_default.Password,
+                    {
+                      id: "azure-key",
+                      size: "small",
+                      placeholder: "Paste API key",
+                      value: azureKey,
+                      onChange: (e3) => setAzureKey(e3.target.value),
+                      disabled: isLoading
+                    }
+                  )
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  button_default2,
+                  {
+                    size: "small",
+                    onClick: handleSaveAzureSettings,
+                    disabled: isLoading,
+                    children: "Save Azure settings"
+                  }
+                )
+              ]
+            }
+          ),
+          selectedApiChoice === "mymemory" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "div",
+            {
+              style: {
+                marginBottom: "12px",
+                padding: "8px",
+                border: "1px solid #eee",
+                borderRadius: 4
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "MyMemory contact email (optional)" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { fontSize: 10, color: "#666", marginBottom: 6 }, children: "Raises free daily limit when set." }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  input_default,
+                  {
+                    id: "mymemory-email",
+                    size: "small",
+                    type: "email",
+                    placeholder: "you@example.com",
+                    value: myMemoryEmail,
+                    onChange: (e3) => setMyMemoryEmail(e3.target.value),
+                    disabled: isLoading,
+                    style: { marginBottom: 6 }
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  button_default2,
+                  {
+                    size: "small",
+                    onClick: handleSaveMyMemorySettings,
+                    disabled: isLoading,
+                    children: "Save MyMemory email"
+                  }
+                )
+              ]
+            }
+          ),
           selectionMode !== "multi" && showSourceLanguageSelector && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: "16px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "source-lang-select", children: "From Language (for MyMemory):" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Label, { htmlFor: "source-lang-select", children: [
+              "From Language",
+              selectedApiChoice === "mymemory" ? " (required)" : " (optional)",
+              ":"
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               AntdLanguageDropdown,
               {
@@ -83431,30 +83717,77 @@ ${mergedStyleStr}
                   id: "target-library-select",
                   value: selectedTargetLibraryId,
                   onChange: (value) => {
-                    setSelectedTargetLibraryId(value);
-                    postMessage2("saveLastActiveLibraryId", { key: "lastActiveDictionaryLibraryId", value });
+                    const next3 = value ?? NO_LIBRARY_SAVE_ID;
+                    setSelectedTargetLibraryId(next3);
+                    postMessage2("saveLastActiveLibraryId", {
+                      key: LAST_ACTIVE_LIBRARY_ID_KEY2,
+                      value: next3
+                    });
                   },
                   style: { width: "100%" },
-                  placeholder: "Select library (optional)",
-                  disabled: isLoading || selectableLibraries.length === 0,
-                  options: selectableLibraries.map((lib) => ({ label: lib.name, value: lib.id })),
-                  "aria-label": "Target dictionary library",
-                  allowClear: true,
-                  onClear: () => {
-                    setSelectedTargetLibraryId(null);
-                  }
+                  placeholder: "Don't save",
+                  disabled: isLoading,
+                  options: [
+                    { label: "Don't save", value: NO_LIBRARY_SAVE_ID },
+                    ...selectableLibraries.map((lib) => ({
+                      label: lib.name,
+                      value: lib.id
+                    }))
+                  ],
+                  "aria-label": "Target dictionary library"
                 }
               )
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(LangDropdownContainer, { style: { gridArea: "swap-btn" }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { htmlFor: "exchange-rates-toggle", children: "Currency converter" }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", gap: 8, alignItems: "center" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "exchange-rates-toggle", type: "checkbox", checked: useLiveRates, onChange: (e3) => setUseLiveRates(e3.target.checked) }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "input",
+                  {
+                    id: "exchange-rates-toggle",
+                    type: "checkbox",
+                    checked: useLiveRates,
+                    onChange: (e3) => {
+                      const next3 = e3.target.checked;
+                      setUseLiveRates(next3);
+                      postMessage2("saveUseLiveRates", { value: next3 });
+                    }
+                  }
+                ),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { fontSize: 11 }, children: useLiveRates ? "Live rates ON" : "Converter OFF" }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { disabled: !useLiveRates, onClick: () => postMessage2("refreshExchangeRates"), style: { marginLeft: "8px" }, children: "Refresh rates" })
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "button",
+                  {
+                    disabled: !useLiveRates,
+                    onClick: () => postMessage2("refreshExchangeRates"),
+                    style: { marginLeft: "8px" },
+                    children: "Refresh rates"
+                  }
+                )
               ] })
             ] })
           ] }),
+          selectionMode === "batch" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: "16px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Label, { children: [
+              "Translate ",
+              selectedNodes.length,
+              " layers to",
+              " ",
+              selectedTargetLang.toUpperCase(),
+              ":"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NodeList2, { ref: nodeListRef, children: selectedNodes.map((node3) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NodeListItem, { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NodeName, { title: node3.name, children: node3.name }) }, node3.id)) })
+          ] }),
+          selectionMode === "multi" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            alert_default,
+            {
+              type: "info",
+              showIcon: true,
+              message: "Per-layer target language",
+              description: "Each selected frame or group must end with a language code in its name, e.g. Button/en/ or Card/ru/. All layers will translate to their own target language.",
+              style: { marginBottom: "16px" }
+            }
+          ),
           selectionMode === "multi" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Label, { children: [
               "Translate ",
@@ -83478,7 +83811,7 @@ ${mergedStyleStr}
               style: { marginBottom: "16px" }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             ProgressButton,
             {
               type: "primary",
@@ -83487,22 +83820,20 @@ ${mergedStyleStr}
               loading: isLoading,
               progress: progressPercent,
               block: true,
-              style: { marginBottom: "8px" },
-              children: [
-                buttonText,
-                " "
-              ]
+              style: { marginBottom: isLoading ? "8px" : "8px" },
+              children: buttonText
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          isLoading && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             button_default2,
             {
-              onClick: handleToggleViewClick,
-              disabled: isLoading,
               block: true,
-              children: "View Dictionary"
+              onClick: handleCancelTranslation,
+              style: { marginBottom: "8px" },
+              children: "Cancel translation"
             }
-          )
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(button_default2, { onClick: handleToggleViewClick, block: true, children: "View Dictionary" })
         ] }) })
       ) : (
         // <<< Рендерим новый вид Словаря >>>
@@ -83510,7 +83841,8 @@ ${mergedStyleStr}
           DictionaryView,
           {
             onBackClick: handleToggleViewClick,
-            onResizeRequest: handleDictionaryResizeRequest
+            onResizeRequest: handleDictionaryResizeRequest,
+            isTranslating: isLoading
           }
         )
       )

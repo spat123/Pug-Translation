@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import styled from '@emotion/styled';
 import { Button, List, Modal, Form, Input, Popconfirm, Typography, Tooltip, InputRef } from 'antd';
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
+import { postMessageLegacy } from '../utils/ui-post-message';
 // import { DictionaryLibrary, DictionaryEntry } from './DictionaryView'; // <<< УДАЛЯЕМ СТАРЫЕ ИМПОРТЫ
 
 // --- Типы ---
@@ -19,7 +20,7 @@ interface LibraryFormValues {
 
 interface LibrarySidebarProps {
     // <<< ИЗМЕНЯЕМ ТИП >>>
-    initialLibraries: LibraryInfo[]; 
+    initialLibraries: LibraryInfo[];
     activeLibraryId: string | null;
     onLibrarySelect: (libraryId: string | null) => void;
     onLibrariesUpdate: (libraries: LibraryInfo[]) => void; // <<< ИЗМЕНЯЕМ ТИП
@@ -39,17 +40,17 @@ const SidebarContainer = styled.div`
 
 // <<< Новый контейнер для контента с анимацией >>>
 const ContentWrapper = styled.div<{ collapsed?: boolean }>`
-    flex-grow: 1; 
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
     /* Добавляем overflow для скроллбара */
     overflow-y: auto;
     // <<< Transition ТОЛЬКО для opacity, подстраиваем тайминги >>>
-    transition: opacity ${props => props.collapsed ? '0.1s' : '0.2s'} ease-in-out; 
-    opacity: ${props => props.collapsed ? 0 : 1};
+    transition: opacity ${(props) => (props.collapsed ? '0.1s' : '0.2s')} ease-in-out;
+    opacity: ${(props) => (props.collapsed ? 0 : 1)};
     // <<< Visibility меняется МГНОВЕННО >>>
-    visibility: ${props => props.collapsed ? 'hidden' : 'visible'};
-    pointer-events: ${props => props.collapsed ? 'none' : 'auto'};
+    visibility: ${(props) => (props.collapsed ? 'hidden' : 'visible')};
+    pointer-events: ${(props) => (props.collapsed ? 'none' : 'auto')};
 `;
 
 // <<< Контейнер для заголовка и кнопки + >>>
@@ -64,49 +65,50 @@ const HeaderContainer = styled.div`
 
 // Transient prop для стилизации активного элемента
 interface LibraryListItemProps {
-    $isActive: boolean; 
+    $isActive: boolean;
     $isHovering?: boolean; // Сделаем опциональным
 }
 
 // Стилизованный элемент списка (заменяем StyledListItem)
 // <<< Указываем, что $isActive и $isHovering не должны передаваться в DOM >>>
 const LibraryListItem = styled(List.Item, {
-    shouldForwardProp: (prop) => prop !== '$isActive' && prop !== '$isHovering'
-  })<LibraryListItemProps>`
+    shouldForwardProp: (prop) => prop !== '$isActive' && prop !== '$isHovering',
+})<LibraryListItemProps>`
     padding: 8px 12px !important;
     cursor: pointer;
-    background-color: ${props => props.$isActive ? '#e6f7ff' : 'transparent'}; // Используем $isActive
-    border-radius: 4px; 
+    background-color: ${(props) => (props.$isActive ? '#e6f7ff' : 'transparent')}; // Используем $isActive
+    border-radius: 4px;
     margin-bottom: 4px !important;
     position: relative; // Для позиционирования кнопок
     height: 40px;
 
     &:hover {
-        background-color: ${props => !props.$isActive ? '#f0f0f0' : '#d9f0ff'}; // Используем $isActive
+        background-color: ${(props) => (!props.$isActive ? '#f0f0f0' : '#d9f0ff')}; // Используем $isActive
         .delete-icon {
             opacity: 1;
             display: block;
         }
     }
 
-    .ant-list-item-meta { // Стили для обертки меты, чтобы Input правильно растягивался
+    .ant-list-item-meta {
+        // Стили для обертки меты, чтобы Input правильно растягивался
         flex: 1;
-        min-width: 0; // Важно для flex item 
+        min-width: 0; // Важно для flex item
     }
 
     .ant-list-item-meta-title {
         margin-bottom: 0 !important;
-        font-weight: ${props => props.$isActive ? '600' : '500'}; // Используем $isActive
-        white-space: nowrap; 
+        font-weight: ${(props) => (props.$isActive ? '600' : '500')}; // Используем $isActive
+        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     .ant-list-item-action {
         margin-left: 8px; // <<< Оставляем отступ
-        margin-inline-start:0 !important;
+        margin-inline-start: 0 !important;
     }
-    
+
     .delete-icon {
         opacity: 0;
         transition: opacity 0.2s ease-in-out;
@@ -174,15 +176,19 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
     // <<< Добавляем useEffect для синхронизации с initialLibraries из пропсов >>>
     useEffect(() => {
         // <<< Проверяем, есть ли уже Auto-Cached в полученном списке >>>
-        const hasAutoCached = initialLibraries.some(lib => lib.id === AUTO_CACHED_LIBRARY.id);
+        const hasAutoCached = initialLibraries.some((lib) => lib.id === AUTO_CACHED_LIBRARY.id);
 
         if (hasAutoCached) {
             // Если уже есть, просто используем полученный список
-            console.log("[LibrarySidebar useEffect] Auto-Cached already present in initialLibraries. Setting state directly.");
+            console.log(
+                '[LibrarySidebar useEffect] Auto-Cached already present in initialLibraries. Setting state directly.'
+            );
             setLibraries(initialLibraries);
         } else {
             // Если нет, добавляем его в начало
-            console.log("[LibrarySidebar useEffect] Auto-Cached not found in initialLibraries. Prepending it.");
+            console.log(
+                '[LibrarySidebar useEffect] Auto-Cached not found in initialLibraries. Prepending it.'
+            );
             setLibraries([AUTO_CACHED_LIBRARY, ...initialLibraries]);
         }
     }, [initialLibraries]);
@@ -205,10 +211,10 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
         };
 
         const handleMouseEnter = () => {
-             // Показываем при наведении, если есть скролл
-             if (container.scrollHeight > container.clientHeight) {
+            // Показываем при наведении, если есть скролл
+            if (container.scrollHeight > container.clientHeight) {
                 showScrollbar();
-             }
+            }
         };
 
         const handleMouseLeave = () => {
@@ -221,7 +227,6 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                 scrollbarTimeoutRef.current = null;
             }, 500); // Скрываем чуть быстрее
         };
-
 
         container.addEventListener('scroll', showScrollbar);
         container.addEventListener('mouseenter', handleMouseEnter);
@@ -281,23 +286,21 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
     // <<< Обработчик сохранения inline редактирования >>>
     const handleSaveEdit = () => {
         if (!editingLibraryId || !editingLibraryName.trim()) {
-             // Если имя пустое, можно отменить редактирование или вернуть старое имя
-             setEditingLibraryId(null); // Просто отменяем
-             return;
+            // Если имя пустое, можно отменить редактирование или вернуть старое имя
+            setEditingLibraryId(null); // Просто отменяем
+            return;
         }
-        const newLibraries = libraries.map(lib =>
-            lib.id === editingLibraryId
-                ? { ...lib, name: editingLibraryName.trim() }
-                : lib
+        const newLibraries = libraries.map((lib) =>
+            lib.id === editingLibraryId ? { ...lib, name: editingLibraryName.trim() } : lib
         );
         updateLibraries(newLibraries);
         setEditingLibraryId(null); // Завершаем редактирование
     };
 
-     // <<< Обработчик отмены inline редактирования (например, по Escape) >>>
-     const handleCancelEdit = () => {
+    // <<< Обработчик отмены inline редактирования (например, по Escape) >>>
+    const handleCancelEdit = () => {
         setEditingLibraryId(null);
-     };
+    };
 
     const handleModalOk = async () => {
         try {
@@ -310,12 +313,12 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
             // <<< НЕ ОБНОВЛЯЕМ ЛОКАЛЬНО СРАЗУ - ждем ответа libraryListUpdate >>>
             // let newLibraries;
             // const newLibrary: LibraryInfo = {
-            //     id: Date.now().toString(), 
+            //     id: Date.now().toString(),
             //     name: values.name
             // };
             // newLibraries = [...libraries, newLibrary];
             // updateLibraries(newLibraries);
-            
+
             setIsModalVisible(false);
             form.resetFields();
         } catch (error) {
@@ -329,8 +332,8 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
     };
 
     // <<< Функция для отправки сообщений в code.ts >>>
-    const postMessage = (type: string, payload?: any) => {
-        parent.postMessage({ pluginMessage: { type, ...payload } }, '*');
+    const postMessage = (type: string, fields?: Record<string, unknown>) => {
+        postMessageLegacy(type, fields);
     };
 
     return (
@@ -344,7 +347,7 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                     <Tooltip title="Add new library">
                         <Button
                             type="text"
-                            size="small" 
+                            size="small"
                             shape="circle"
                             icon={<PlusOutlined />}
                             onClick={handleAddClick}
@@ -356,13 +359,13 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                 <List
                     itemLayout="horizontal"
                     dataSource={libraries} // <<< Используем обновленное состояние
-                    renderItem={item => {
+                    renderItem={(item) => {
                         const isActive = item.id === activeLibraryId;
                         const isAutoCached = item.id === AUTO_CACHED_LIBRARY.id;
                         const isEditing = editingLibraryId === item.id;
 
                         const actions = [];
-                        if (!isAutoCached && !isEditing) { 
+                        if (!isAutoCached && !isEditing) {
                             actions.push(
                                 <Popconfirm
                                     key={`del-pop-${item.id}`}
@@ -375,13 +378,15 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                                     placement="left"
                                 >
                                     <Tooltip title="Delete library" key={`del-tip-${item.id}`}>
-                                        <Button 
+                                        <Button
                                             className="delete-icon" // Класс для управления видимостью через CSS :hover
-                                            type="text" 
-                                            danger 
-                                            size="small" 
-                                            icon={<DeleteOutlined style={{ fontSize: '12px' }} />} 
-                                            onClick={(e) => { e.stopPropagation(); /* Не триггерим Popconfirm сразу */ }}
+                                            type="text"
+                                            danger
+                                            size="small"
+                                            icon={<DeleteOutlined style={{ fontSize: '12px' }} />}
+                                            onClick={(e) => {
+                                                e.stopPropagation(); /* Не триггерим Popconfirm сразу */
+                                            }}
                                             // Стиль display/opacity теперь управляется через CSS :hover в LibraryListItem
                                         />
                                     </Tooltip>
@@ -393,9 +398,11 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                             <LibraryListItem
                                 key={item.id}
                                 $isActive={isActive}
-                                onClick={() => !isEditing && onLibrarySelect(item.id)} 
-                                onDoubleClick={() => !isAutoCached && !isEditing && handleDoubleClick(item)} 
-                                className={isEditing ? 'is-editing' : ''} 
+                                onClick={() => !isEditing && onLibrarySelect(item.id)}
+                                onDoubleClick={() =>
+                                    !isAutoCached && !isEditing && handleDoubleClick(item)
+                                }
+                                className={isEditing ? 'is-editing' : ''}
                                 actions={actions} // <<< Передаем actions сюда
                             >
                                 {isEditing ? (
@@ -404,18 +411,16 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                                         ref={editInputRef}
                                         value={editingLibraryName}
                                         onChange={handleEditInputChange}
-                                         onBlur={handleSaveEdit} // Сохраняем по потере фокуса
+                                        onBlur={handleSaveEdit} // Сохраняем по потере фокуса
                                         onPressEnter={handleSaveEdit} // Сохраняем по Enter
-                                         onKeyDown={e => e.key === 'Escape' && handleCancelEdit()} // Отменяем по Escape
-                                         size="small"
-                                         // Останавливаем всплытие клика, чтобы не выбрать библиотеку
-                                         onClick={(e) => e.stopPropagation()} 
+                                        onKeyDown={(e) => e.key === 'Escape' && handleCancelEdit()} // Отменяем по Escape
+                                        size="small"
+                                        // Останавливаем всплытие клика, чтобы не выбрать библиотеку
+                                        onClick={(e) => e.stopPropagation()}
                                     />
                                 ) : (
                                     // <<< Рендерим название >>>
-                                    <List.Item.Meta
-                                        title={item.name}
-                                    />
+                                    <List.Item.Meta title={item.name} />
                                 )}
                             </LibraryListItem>
                         );
